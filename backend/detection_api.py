@@ -26,7 +26,7 @@ import cv2
 import numpy as np
 import torch
 
-from fastapi import FastAPI, APIRouter, Request, HTTPException
+from fastapi import APIRouter, Request, HTTPException
 from starlette.concurrency import run_in_threadpool
 
 from backend.services.detection_service import (
@@ -38,12 +38,6 @@ from backend.services.detection_service import (
 # ==========================================
 # 3. TAO FASTAPI VA ROUTER
 # ==========================================
-
-app = FastAPI(
-    title="UAV Weapon Detection API",
-    description="API nhan dien dao, gay, sung bang YOLO11n",
-    version="1.0"
-)
 
 router = APIRouter(
     prefix="/api/detection",
@@ -146,23 +140,4 @@ async def detect_image_api(request: Request):
     }
 
 
-# ==========================================
-# 6. DANG KY ROUTER
-# ==========================================
-
-app.include_router(router)
-
-
-# ==========================================
-# 7. API TRANG CHU
-# ==========================================
-
-@app.get("/")
-def home():
-
-    return {
-        "project": "UAV Weapon Detection",
-        "backend": "FastAPI",
-        "ai_model": "YOLO11n",
-        "message": "Backend AI dang hoat dong"
-    }
+# The application in backend.main_pg registers this router.

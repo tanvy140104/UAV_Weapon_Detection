@@ -9,6 +9,7 @@ runtime/
 *.db
 *.db-shm
 *.db-wal
+~$*.docx
 
 # Share the demo video, not datasets, evidence or local database backups.
 /data/*
@@ -16,12 +17,29 @@ runtime/
 /data/videos/*
 !/data/videos/test.mp4
 
-# Keep only the model used by the backend; omit training/evaluation artifacts.
+# Keep the runtime model and small AI reports; omit other checkpoints and image batches.
 /models/*
 !/models/trained/
 /models/trained/*
 !/models/trained/gks_field_ft_10e/
 /models/trained/gks_field_ft_10e/*
+!/models/trained/gks_field_ft_10e/args.yaml
+!/models/trained/gks_field_ft_10e/results.csv
 !/models/trained/gks_field_ft_10e/weights/
 /models/trained/gks_field_ft_10e/weights/*
 !/models/trained/gks_field_ft_10e/weights/best.pt
+
+!/models/trained/gks_yolo11n_30e/
+/models/trained/gks_yolo11n_30e/*
+!/models/trained/gks_yolo11n_30e/args.yaml
+!/models/trained/gks_yolo11n_30e/results.csv
+
+!/models/evaluation/
+/models/evaluation/*
+!/models/evaluation/gks_field_ft_10e_test/
+/models/evaluation/gks_field_ft_10e_test/*
+!/models/evaluation/gks_field_ft_10e_test/summary.txt
+!/models/evaluation/holdout_ab_20261123_195848_655067/
+/models/evaluation/holdout_ab_20261123_195848_655067/*
+!/models/evaluation/holdout_ab_20261123_195848_655067/summary.txt
+!/models/evaluation/holdout_ab_20261123_195848_655067/comparison.csv

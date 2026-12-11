@@ -1,0 +1,31 @@
+﻿image,group,old_prediction,old_correct,old_missed,old_false_alarm,old_wrong_class,new_prediction,new_correct,new_missed,new_false_alarm,new_wrong_class
+knife_20261123_194914_078239.jpg,knife,gun:0.65; gun:0.35,0,1,0,1,gun:0.65,0,1,0,1
+knife_20261123_194917_624688.jpg,knife,gun:0.46; stick:0.42,0,1,0,1,stick:0.40; stick:0.28,0,1,0,1
+knife_20261123_194920_216856.jpg,knife,none,0,1,0,0,stick:0.47,0,1,0,1
+knife_20261123_194927_975593.jpg,knife,gun:0.28,0,1,0,1,knife:0.65,1,0,0,0
+knife_20261123_194947_020443.jpg,knife,stick:0.26,0,1,0,1,knife:0.67,1,0,0,0
+knife_20261123_194950_617850.jpg,knife,knife:0.37,1,0,0,0,knife:0.45,1,0,0,0
+knife_20261123_194958_172623.jpg,knife,gun:0.34; stick:0.27,0,1,0,1,knife:0.46,1,0,0,0
+knife_20261123_195000_637077.jpg,knife,gun:0.48,0,1,0,1,none,0,1,0,0
+knife_20261123_195003_116951.jpg,knife,none,0,1,0,0,knife:0.32,1,0,0,0
+knife_20261123_195020_144798.jpg,knife,gun:0.40; gun:0.32,0,1,0,1,none,0,1,0,0
+knife_20261123_195028_829338.jpg,knife,gun:0.57,0,1,0,1,gun:0.62,0,1,0,1
+knife_20261123_195039_101771.jpg,knife,gun:0.70,0,1,0,1,gun:0.33,0,1,0,1
+knife_20261123_195050_729360.jpg,knife,gun:0.72,0,1,0,1,gun:0.35,0,1,0,1
+knife_20261123_195100_697706.jpg,knife,none,0,1,0,0,gun:0.25,0,1,0,1
+knife_20261123_195127_069810.jpg,knife,knife:0.29,1,0,0,0,knife:0.30,1,0,0,0
+normal_20261123_195143_290879.jpg,normal,none,1,0,0,0,stick:0.33,0,0,1,0
+normal_20261123_195154_378145.jpg,normal,gun:0.38,0,0,1,0,knife:0.33,0,0,1,0
+normal_20261123_195155_983612.jpg,normal,gun:0.50,0,0,1,0,knife:0.39,0,0,1,0
+normal_20261123_195202_399558.jpg,normal,none,1,0,0,0,none,1,0,0,0
+normal_20261123_195204_603323.jpg,normal,gun:0.59,0,0,1,0,knife:0.27,0,0,1,0
+normal_20261123_195205_868062.jpg,normal,none,1,0,0,0,knife:0.35,0,0,1,0
+normal_20261123_195214_891392.jpg,normal,gun:0.29,0,0,1,0,none,1,0,0,0
+normal_20261123_195217_024448.jpg,normal,gun:0.30,0,0,1,0,none,1,0,0,0
+normal_20261123_195225_793326.jpg,normal,none,1,0,0,0,none,1,0,0,0
+normal_20261123_195227_322604.jpg,normal,stick:0.64; gun:0.36,0,0,1,0,stick:0.79,0,0,1,0
+normal_20261123_195229_472426.jpg,normal,none,1,0,0,0,none,1,0,0,0
+normal_20261123_195249_824963.jpg,normal,none,1,0,0,0,none,1,0,0,0
+normal_20261123_195255_840596.jpg,normal,gun:0.52,0,0,1,0,none,1,0,0,0
+normal_20261123_195259_856555.jpg,normal,gun:0.45,0,0,1,0,knife:0.43,0,0,1,0
+normal_20261123_195301_452634.jpg,normal,gun:0.35,0,0,1,0,knife:0.32,0,0,1,0

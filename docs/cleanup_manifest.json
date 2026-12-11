@@ -1,0 +1,196 @@
+﻿{
+    "date":  "2026-12-07",
+    "action":  "Moved out of active project; recoverable archive, no permanent deletion",
+    "archive_directory":  "D:\\CNPMpdf\\UAV_Weapon_Detection\\runtime\\legacy_archive_20261207",
+    "archived_files":  [
+                           {
+                               "path":  "backend/api/alert.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\api\\alert.py",
+                               "bytes":  2179,
+                               "sha256":  "9F15A1148C99D7E28F561F230A7E8E674B1E9458A31053D656C6915D1124E806",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/api/detection_history.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\api\\detection_history.py",
+                               "bytes":  1588,
+                               "sha256":  "8E8F0402667D819C964A19278E9594FD561AFDD9A6F55F156B48031D0A07154F",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/api/evidence.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\api\\evidence.py",
+                               "bytes":  3074,
+                               "sha256":  "5BFFDE4DB3AB7497337C44795940E9AE3DBDA25BF21FFCCF9751436654C8F9A8",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/api/session.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\api\\session.py",
+                               "bytes":  5530,
+                               "sha256":  "9FDE2BB2C15D2FD032BF18360FFAD2CDA536947161AA2C27A8F08DB8EAA727AA",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/api/video.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\api\\video.py",
+                               "bytes":  7025,
+                               "sha256":  "2AE66797D55B6F5A963D69043F86C594F3225EEACCA6F2DD1171FD183FA9140F",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/services/alert_service.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\services\\alert_service.py",
+                               "bytes":  2576,
+                               "sha256":  "2EC8AF3EBD4DD1DC50FEA90EE0294B160F058D3D0D0A4207E38309119FE73738",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/services/detection_history_service.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\services\\detection_history_service.py",
+                               "bytes":  7828,
+                               "sha256":  "5A55266120EB52B95B7799A272BBA504408EDC16A9629B237BC5A4E12731B078",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/services/session_service.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\services\\session_service.py",
+                               "bytes":  6978,
+                               "sha256":  "3EB15B6B3152A6ACBB305570CD01C41730DFFBA2942B04243C26A4CC5D845ADD",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/services/video_service.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\services\\video_service.py",
+                               "bytes":  20312,
+                               "sha256":  "51C07165CD89F7BCB0AAF9AF436B61E94CF0B0B550EE9CAB80AB93BD5015E353",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/database/connection.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\database\\connection.py",
+                               "bytes":  1029,
+                               "sha256":  "D27530522A1FFEE642D00FF81D0E8AEFCFB109D3EC910E7F6BC19B2E24CDBE1F",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "backend/database/init_db.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\backend\\database\\init_db.py",
+                               "bytes":  1391,
+                               "sha256":  "AC1CCE237CDFBEBE294808AEEF33ACD92F36AE07624F20E66A921A33EEFB405B",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/database_setup/add_snapshot_column.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\database_setup\\add_snapshot_column.py",
+                               "bytes":  3489,
+                               "sha256":  "19269C302BB68E6EC3D7577BF73E67E1E84F91B87F1E970B51F8D7C736DF6255",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/database_setup/create_detections_table.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\database_setup\\create_detections_table.py",
+                               "bytes":  4707,
+                               "sha256":  "94DD5F3C5E5CCFBBB458E535BC793B561587D264B6C877E5FE0237CA4A29301E",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/database_setup/prepare_session_api_pg.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\database_setup\\prepare_session_api_pg.py",
+                               "bytes":  2330,
+                               "sha256":  "54EEAE2E1AFCAFBFFACD4002BE4884B089BA036BC526819A3A0CDDA8C7059D0A",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/database_setup/prepare_video_service_pg.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\database_setup\\prepare_video_service_pg.py",
+                               "bytes":  4102,
+                               "sha256":  "65689AB4BC640418D6D0182190301E35C11612195FC5988958E8664A366A2AD0",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/tests/test_detection_history.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\tests\\test_detection_history.py",
+                               "bytes":  5125,
+                               "sha256":  "D8C37A6D7EB036CB4242EBFC12AB764E7783C7D9496E7C47CEB9325C84FA8882",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/tests/test_evidence_service.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\tests\\test_evidence_service.py",
+                               "bytes":  3768,
+                               "sha256":  "FC383CBDE0C9681BF7089CA591DD48AEFAE1313C290D11370438B3A2A9AB1F2C",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/tests/test_gks_webcam.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\tests\\test_gks_webcam.py",
+                               "bytes":  2995,
+                               "sha256":  "561BD248D63ADC2A2C7E9E8DBCD2099B25FF9EE1D7A9815E661025CE0685A8A3",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/tests/test_train_gks.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\tests\\test_train_gks.py",
+                               "bytes":  2003,
+                               "sha256":  "87F92A2096D80821ACF08C4651E252EDBAD36C0E86EDBE8FD27CE0DC17E67ECC",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/tests/test_webcam.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\tests\\test_webcam.py",
+                               "bytes":  838,
+                               "sha256":  "38A206E46DF0316A1A38FA686917324FCA0704A69E43BD57F31D416219F7646B",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/tests/test_yolo_webcam.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\tests\\test_yolo_webcam.py",
+                               "bytes":  2736,
+                               "sha256":  "D3D70D2DF5B5E0211C06AD0E248AEDB73E195C2A9B8FC36FC315CE8D7CF2BCC3",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/check_storage.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\check_storage.py",
+                               "bytes":  0,
+                               "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "project_archive/organization_manifest.json",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\project_archive\\organization_manifest.json",
+                               "bytes":  5423,
+                               "sha256":  "ED49536FF10999DDDE06845249DF9F2D0294ED56398DF5EBD64AA444F96A370F",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "organize_project.py",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\organize_project.py",
+                               "bytes":  8705,
+                               "sha256":  "C3BF0AE860A5C89AC76C37E299F64634DACE8A8214CA1A1EF8573E246DE9BA36",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "frontend/ai-test.html",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\frontend\\ai-test.html",
+                               "bytes":  7731,
+                               "sha256":  "F5C3559AA00033A0CC2408DC1927C63EC1C5CE8646605BE20AC57878F9F475D6",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           },
+                           {
+                               "path":  "python",
+                               "archive_path":  "runtime\\legacy_archive_20261207\\python",
+                               "bytes":  0,
+                               "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                               "reason":  "Superseded SQLite implementation, old script/manual test, duplicate page, or empty file"
+                           }
+                       ],
+    "archived_generated_directory":  "runtime/report_update",
+    "preserved":  [
+                      "Current PostgreSQL backend and tests",
+                      "AI training and evaluation scripts/results",
+                      "Dataset, backups and user evidence",
+                      "Latest Word report"
+                  ]
+}

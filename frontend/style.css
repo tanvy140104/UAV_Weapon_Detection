@@ -216,6 +216,11 @@ header p {
     color: #fca5a5;
 }
 
+#status-text.status-error {
+    background: #78350f;
+    color: #fde68a;
+}
+
 /* 8. Thông báo từ hệ thống */
 #message-text {
     margin-top: 18px;

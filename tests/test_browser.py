@@ -1,5 +1,6 @@
 """Optional browser acceptance test using installed Edge and its DevTools protocol."""
 import json
+import base64
 import os
 from pathlib import Path
 import socket
@@ -99,17 +100,31 @@ class BrowserAcceptanceTests(unittest.TestCase):
                         self.fail("Browser wait timed out: " + expression)
                     time.sleep(0.1)
 
+            def screenshot(name, selector=None):
+                if selector:
+                    evaluate("document.querySelector(" + json.dumps(selector)
+                             + ").scrollIntoView({block:'center'})")
+                result = command("Page.captureScreenshot", {"format": "png"})
+                (run_dir / name).write_bytes(base64.b64decode(result["data"]))
+
             command("Runtime.enable")
             command("Page.enable")
+            command("Emulation.setDeviceMetricsOverride", {
+                "width": 1440, "height": 1100, "deviceScaleFactor": 1, "mobile": False,
+            })
             command("Page.navigate", {"url": url + "/web/"})
             wait_for("document.getElementById('create-session-btn') !== null")
             wait_for("document.getElementById('history-status').textContent.includes('phát hiện')")
+            self.assertEqual(evaluate("document.getElementById('session-id').value"), "")
+            self.assertTrue(evaluate("document.getElementById('start-btn').disabled"))
             evaluate("document.getElementById('video-source').value='data/videos/test.mp4';"
                      "document.getElementById('create-session-btn').click()")
             wait_for("document.getElementById('status-text').textContent === 'STOPPED'")
             evaluate("document.getElementById('start-btn').click()")
             wait_for("document.getElementById('status-text').textContent === 'RUNNING'")
             wait_for("document.querySelector('#history-body .history-action-image') !== null")
+            wait_for("document.getElementById('video-stream').naturalWidth > 0")
+            screenshot("web-monitor.png", ".video-section")
             evaluate("document.getElementById('stop-btn').click()")
             wait_for("document.getElementById('status-text').textContent === 'STOPPED'")
             self.assertTrue(evaluate("document.getElementById('video-stream').hidden"))
@@ -124,12 +139,26 @@ class BrowserAcceptanceTests(unittest.TestCase):
             evaluate("document.querySelector('#history-body .history-action-image').click()")
             wait_for("!document.getElementById('evidence-image').hidden")
             self.assertTrue(evaluate("document.getElementById('evidence-image').naturalWidth > 0"))
+            screenshot("web-evidence.png")
             evaluate("document.getElementById('evidence-close').click();"
                      "document.querySelector('#history-body .history-action-confirm').click()")
             wait_for("document.querySelector('#history-body .history-action-reset') !== null")
             evaluate("document.getElementById('history-alert-status').value='CONFIRMED';"
                      "document.getElementById('history-filters').requestSubmit()")
             wait_for("document.getElementById('history-status').textContent === 'Tổng 1 phát hiện phù hợp.'")
+            screenshot("web-reviewed.png", "#history-section")
+            evaluate("document.getElementById('history-alert-status').value='';"
+                     "document.getElementById('history-filters').requestSubmit()")
+            wait_for("document.querySelector('#history-body .history-action-reset') !== null")
+            evaluate("document.querySelector('#history-body .history-action-reset').click()")
+            wait_for("document.querySelector('#history-body .history-action-false') !== null")
+            evaluate("document.querySelector('#history-body .history-action-false').click()")
+            wait_for("document.querySelector('#history-body .history-action-reset') !== null")
+            evaluate("document.getElementById('history-alert-status').value='FALSE_POSITIVE';"
+                     "document.getElementById('history-filters').requestSubmit()")
+            wait_for("document.getElementById('history-status').textContent === 'Tổng 1 phát hiện phù hợp.'")
+            screenshot("web-false-positive.png", "#history-section")
+            self.assertTrue(any((run_dir / "browser-artifacts/data/evidence").rglob("*.jpg")))
             self.assertEqual(errors, [], "JavaScript runtime errors")
             command("Browser.close")
             browser.wait(timeout=10)

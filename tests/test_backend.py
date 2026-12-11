@@ -80,6 +80,8 @@ class BackendTests(unittest.TestCase):
         return history.save_detections(session_id, [{**DETECTION, "label": label}], frame=frame)
 
     def test_health_web_and_openapi(self):
+        from backend.main import app as default_app
+        self.assertIs(default_app, app)
         for path in ("/health", "/health/ready", "/web/", "/openapi.json"):
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200, response.text[:200])
@@ -120,6 +122,16 @@ class BackendTests(unittest.TestCase):
         result = self.client.post("/sessions", json={"source_type": "camera", "source": " 01 "})
         self.assertEqual(result.status_code, 201)
         self.assertEqual(result.json()["source"], "1")
+
+    def test_connection_string_handles_password_characters(self):
+        # The isolated cluster uses trust auth: these exercise the real connection
+        # parser with synthetic secrets without changing an account's password.
+        passwords = ["plain-example", "space and = equals", "quote'and\\slash", "Unicode-Đặng-123"]
+        for password in passwords:
+            with self.subTest(password_kind=password.split('-')[0]):
+                with get_pg_connection(password=password) as conn:
+                    row = conn.execute("SELECT current_database() AS database").fetchone()
+                    self.assertEqual(row["database"], "uav_backend_test")
 
     def test_session_lifecycle_and_conflicts(self):
         session_id = self.create()

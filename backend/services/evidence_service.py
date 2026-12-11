@@ -106,7 +106,7 @@ class EvidenceService:
             exist_ok=True
         )
 
-        # Ten anh theo ma ban ghi SQLite
+        # Ten anh theo ma ban ghi nhan dien
         filename = (
             f"detection_{detection_id}.jpg"
         )
@@ -148,7 +148,7 @@ class EvidenceService:
             if temporary_path is not None:
                 temporary_path.unlink(missing_ok=True)
 
-        # Duong dan tuong doi de luu SQLite
+        # Duong dan tuong doi de luu trong PostgreSQL
         relative_path = (
             image_path.relative_to(
                 self.project_root

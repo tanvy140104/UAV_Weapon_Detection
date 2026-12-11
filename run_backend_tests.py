@@ -1,5 +1,6 @@
 """Run backend tests against a fresh, temporary PostgreSQL cluster (no user DB access)."""
 import argparse
+import json
 from datetime import datetime
 import os
 from pathlib import Path
@@ -31,6 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pg-bin", help="Directory containing initdb and pg_ctl")
     parser.add_argument("--browser", action="store_true", help="Also run headless Edge Web acceptance test")
+    parser.add_argument("--real-ai", action="store_true", help="Also load the real model and infer a demo frame")
     args = parser.parse_args()
     if args.browser:
         edge_candidates = [Path(os.getenv("PROGRAMFILES(X86)", "C:/Program Files (x86)")) / "Microsoft/Edge/Application/msedge.exe",
@@ -96,7 +98,20 @@ def main():
                     sys.stderr.flush()
                     report.flush()
             result = unittest.TextTestRunner(stream=Tee(), verbosity=2).run(suite)
-        return 0 if result.wasSuccessful() else 1
+        ai_code = None
+        if args.real_ai:
+            from check_project import main as check_project
+            ai_code = check_project(["--ai", "--database", "--output", str(run_dir / "preflight.json")])
+        summary = {
+            "tests_run": result.testsRun,
+            "failures": len(result.failures), "errors": len(result.errors),
+            "skipped": len(result.skipped), "browser_requested": args.browser,
+            "real_ai_requested": args.real_ai,
+            "real_ai_passed": ai_code == 0 if args.real_ai else None,
+            "success": result.wasSuccessful() and ai_code in (None, 0),
+        }
+        (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        return 0 if summary["success"] else 1
     finally:
         if started and (cluster / "postmaster.pid").exists():
             run("pg_ctl", "-D", cluster, "-w", "stop", "-m", "fast")

@@ -352,8 +352,7 @@
         <h1>UAV WEAPON DETECTION SYSTEM</h1>
 
         <p>
-            Hệ thống giám sát và phát hiện dao,
-            gậy, súng bằng camera UAV và AI
+            Giám sát video, xem bằng chứng và duyệt cảnh báo nhận diện
         </p>
     </header>
 
@@ -363,7 +362,7 @@
 
     <section class="video-section">
 
-        <h2>Camera giám sát UAV</h2>
+        <h2>Video giám sát</h2>
 
         <div class="video-container">
 
@@ -418,7 +417,7 @@
         <input
             type="text"
             id="session-id"
-            value="59011adf-bbf8-46a6-8504-fd098d3b1b55"
+                placeholder="Tạo phiên mới hoặc chọn phiên gần đây"
         >
 
         <div class="control-buttons">
@@ -459,9 +458,7 @@
         <h2>Nhận diện vũ khí bằng AI</h2>
 
         <p class="ai-description">
-            Chọn ảnh JPG hoặc PNG để gửi đến
-            FastAPI Backend. Mô hình YOLO11n
-            sẽ nhận diện dao, gậy và súng.
+            Chọn ảnh JPG hoặc PNG để nhận diện dao, gậy và súng.
         </p>
 
         <div class="ai-controls">
@@ -518,7 +515,7 @@
 
         <p class="history-description">
            
-Dữ liệu nhận diện từ YOLO11n được lưu vào PostgreSQL và truy xuất thông qua FastAPI Backend.
+Các phát hiện được lưu theo phiên giám sát. Chọn bộ lọc để tra cứu và xem ảnh trước khi duyệt cảnh báo.
 
         </p>
 

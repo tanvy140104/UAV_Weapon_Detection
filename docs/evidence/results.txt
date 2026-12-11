@@ -1,0 +1,33 @@
+test_alert_invalid_and_not_found (test_backend.BackendTests.test_alert_invalid_and_not_found) ... ok
+test_atomic_history_evidence_alert_workflow (test_backend.BackendTests.test_atomic_history_evidence_alert_workflow) ... ok
+test_camera_is_owned_by_one_session (test_backend.BackendTests.test_camera_is_owned_by_one_session) ... ok
+test_camera_source_normalized (test_backend.BackendTests.test_camera_source_normalized) ... ok
+test_concurrent_detection_writes_are_deduplicated (test_backend.BackendTests.test_concurrent_detection_writes_are_deduplicated) ... ok
+test_concurrent_start_has_one_winner (test_backend.BackendTests.test_concurrent_start_has_one_winner) ... ok
+test_connection_string_handles_password_characters (test_backend.BackendTests.test_connection_string_handles_password_characters) ... ok
+test_database_failure_is_503_without_driver_details (test_backend.BackendTests.test_database_failure_is_503_without_driver_details) ... ok
+test_database_write_failure_cleans_evidence (test_backend.BackendTests.test_database_write_failure_cleans_evidence) ... ok
+test_evidence_failure_rolls_back_whole_batch (test_backend.BackendTests.test_evidence_failure_rolls_back_whole_batch) ... ok
+test_evidence_missing_and_path_traversal (test_backend.BackendTests.test_evidence_missing_and_path_traversal) ... ok
+test_health_web_and_openapi (test_backend.BackendTests.test_health_web_and_openapi) ... ok
+test_history_filters_pagination_and_parameterized_queries (test_backend.BackendTests.test_history_filters_pagination_and_parameterized_queries) ... ok
+test_image_api_success_failure_and_size_limit (test_backend.BackendTests.test_image_api_success_failure_and_size_limit) ... ok
+test_invalid_detections_never_write (test_backend.BackendTests.test_invalid_detections_never_write) ... ok
+test_missing_video_does_not_start_session (test_backend.BackendTests.test_missing_video_does_not_start_session) ... ok
+test_monitor_error_visible_and_recoverable (test_backend.BackendTests.test_monitor_error_visible_and_recoverable) ... ok
+test_monitor_preflight_failure_releases_reservation (test_backend.BackendTests.test_monitor_preflight_failure_releases_reservation) ... ok
+test_monitor_requires_running_session (test_backend.BackendTests.test_monitor_requires_running_session) ... ok
+test_monitor_reservation_conflict_and_old_token (test_backend.BackendTests.test_monitor_reservation_conflict_and_old_token) ... ok
+test_monitor_saves_frame_and_disconnect_stops_session (test_backend.BackendTests.test_monitor_saves_frame_and_disconnect_stops_session) ... ok
+test_readiness_detects_database_failure (test_backend.BackendTests.test_readiness_detects_database_failure) ... ok
+test_schema_setup_is_repeatable_and_preserves_data (test_backend.BackendTests.test_schema_setup_is_repeatable_and_preserves_data) ... ok
+test_session_lifecycle_and_conflicts (test_backend.BackendTests.test_session_lifecycle_and_conflicts) ... ok
+test_session_list_pagination (test_backend.BackendTests.test_session_list_pagination) ... ok
+test_source_validation_before_database_write (test_backend.BackendTests.test_source_validation_before_database_write) ... ok
+test_video_sample_and_image_validation (test_backend.BackendTests.test_video_sample_and_image_validation) ... ok
+test_web_session_monitor_evidence_review_and_filters (test_browser.BrowserAcceptanceTests.test_web_session_monitor_evidence_review_and_filters) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 58.043s
+
+OK

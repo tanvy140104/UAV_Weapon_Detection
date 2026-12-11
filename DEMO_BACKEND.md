@@ -10,6 +10,7 @@ Thực hiện cấu hình theo [README](README.md). Với database cũ, chạy c
 
 ```powershell
 .\.venv\Scripts\python.exe -m backend.database.init_pg
+.\.venv\Scripts\python.exe check_project.py --ai --database
 .\.venv\Scripts\python.exe run_backend_pg.py
 ```
 
@@ -58,12 +59,22 @@ Không phụ thuộc hoàn toàn vào khả năng nhận diện trong buổi b�
 ## Kịch bản 5 — Bằng chứng kiểm thử
 
 ```powershell
-.\.venv\Scripts\python.exe -u run_backend_tests.py --browser
+.\.venv\Scripts\python.exe -u run_backend_tests.py --browser --real-ai
 ```
 
 Lệnh tạo PostgreSQL tạm, chạy kiểm thử backend và thao tác Web tự động bằng Edge ẩn. Server kiểm thử sử dụng AI cố định để kiểm tra backend lặp lại được. Nó không thay model của bản demo, không dùng database hiện có và không chứng minh chất lượng AI.
 
-Mở `results.txt` ở thư mục log được in cuối lệnh. Xem [ma trận kiểm thử](docs/BACKEND_TESTING.md).
+Mở `results.txt` và `summary.json` ở thư mục log được in cuối lệnh. Bước `--real-ai` kiểm tra model thật bằng một khung video, tách biệt với luồng Web dùng đầu ra cố định. Dùng bốn ảnh `web-*.png` để trình bày video/bbox, ảnh bằng chứng và hai trạng thái duyệt cảnh báo; chú thích rõ chúng là ảnh kiểm thử backend. Xem [ma trận kiểm thử](docs/BACKEND_TESTING.md).
+
+## Phân chia khi trình bày
+
+| Thành viên | Nội dung trình bày |
+| --- | --- |
+| Phạm Hoài An | API, vòng đời phiên, nguồn video, phân lớp backend và xử lý lỗi |
+| Nguyễn Đức Trúc | Giao diện, lịch sử/ảnh, duyệt cảnh báo, kết quả kiểm thử và tính toàn vẹn dữ liệu |
+| Nguyễn Tấn Vỹ | Dữ liệu/model đang tích hợp, giới hạn AI, kiểm tra model thật và phối hợp luồng demo |
+
+Giữ trọng số AI hiện tại; phần chuẩn bị tập trung vào khả năng vận hành, minh chứng phần mềm và tính nhất quán của tài liệu. Chạy `build_submission.py` sau khi hoàn thiện để tạo bản ZIP nộp bài không chứa dữ liệu riêng.
 
 ## Điểm nhấn khi bảo vệ
 

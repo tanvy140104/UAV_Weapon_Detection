@@ -1,0 +1,33 @@
+
+===== KET QUA HOLDOUT TEST =====
+
+Tong so anh: 30
+Anh dao: 15
+Anh normal: 15
+Nguong confidence: 0.25
+
+                         MODEL GOC   FINE-TUNE
+Phat hien dao:             2/15         6/15
+Bo sot dao:               13/15         9/15
+Co du doan stick/gun:     10/15         7/15
+Canh bao nham normal:      9/15         8/15
+Normal dung:               6/15         7/15
+
+Ty le phat hien dao:
+Model goc:   13.33%
+Fine-tune:   40.00%
+
+Ty le anh normal khong bi canh bao:
+Model goc:   40.00%
+Fine-tune:   46.67%
+
+GHI CHU:
+- Danh gia theo tung anh, khong phai tung vat the.
+- Anh dao duoc tinh dung neu co du doan knife.
+- Khong kiem tra bbox co trung dao hay khong.
+- Co du doan stick/gun la chi so phu.
+- Anh normal bi canh bao nham neu co du doan
+  knife, stick hoac gun.
+- Bo 30 anh nay khong duoc dua vao Train.
+- Ket qua khong thay the mAP object detection.
+- Can xem anh de kiem tra cac phat hien sai.

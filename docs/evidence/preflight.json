@@ -1,0 +1,104 @@
+{
+  "checked_at": "2026-12-07T04:56:21.906674+00:00",
+  "success": true,
+  "real_ai_checked": true,
+  "database_checked": true,
+  "checks": [
+    {
+      "name": "Python",
+      "status": "PASS",
+      "detail": "3.12.10 (expected 3.12)"
+    },
+    {
+      "name": "fastapi",
+      "status": "PASS",
+      "detail": "0.163.1 (expected 0.163.1)"
+    },
+    {
+      "name": "uvicorn",
+      "status": "PASS",
+      "detail": "0.54.0 (expected 0.54.0)"
+    },
+    {
+      "name": "psycopg",
+      "status": "PASS",
+      "detail": "3.3.9 (expected 3.3.9)"
+    },
+    {
+      "name": "python-dotenv",
+      "status": "PASS",
+      "detail": "1.2.4 (expected 1.2.4)"
+    },
+    {
+      "name": "ultralytics",
+      "status": "PASS",
+      "detail": "8.4.216 (expected 8.4.216)"
+    },
+    {
+      "name": "torch",
+      "status": "PASS",
+      "detail": "2.14.1+cu126 (expected 2.14.1)"
+    },
+    {
+      "name": "torchvision",
+      "status": "PASS",
+      "detail": "0.29.1+cu126 (expected 0.29.1)"
+    },
+    {
+      "name": "opencv-python",
+      "status": "PASS",
+      "detail": "5.0.0.93 (expected 5.0.0.93)"
+    },
+    {
+      "name": "numpy",
+      "status": "PASS",
+      "detail": "2.5.4 (expected 2.5.4)"
+    },
+    {
+      "name": "frontend/index.html",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "name": "frontend/script.js",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "name": "frontend/history.js",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "name": "frontend/style.css",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "name": "backend/database/schema.sql",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "name": "models/trained/gks_field_ft_10e/weights/best.pt",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "name": "Demo video",
+      "status": "PASS",
+      "detail": "640x360; first frame decoded"
+    },
+    {
+      "name": "PostgreSQL/schema",
+      "status": "PASS",
+      "detail": "read-only queries passed"
+    },
+    {
+      "name": "Real YOLO inference",
+      "status": "PASS",
+      "detail": "0 detections; model loaded, forward pass completed"
+    }
+  ],
+  "scope": "Operational checks; does not measure model accuracy or verify physical UAV/webcam hardware."
+}

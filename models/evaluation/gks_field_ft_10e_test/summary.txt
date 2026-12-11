@@ -1,0 +1,5 @@
+===== KET QUA TEST MODEL FINE-TUNE =====
+Precision: 0.6653
+Recall: 0.5564
+mAP50: 0.5483
+mAP50-95: 0.3391

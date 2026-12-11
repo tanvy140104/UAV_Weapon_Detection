@@ -102,7 +102,8 @@ function updateStatus(status) {
 
     statusText.classList.remove(
         "status-running",
-        "status-stopped"
+        "status-stopped",
+        "status-error"
     );
 
     if (status === "RUNNING") {
@@ -111,6 +112,10 @@ function updateStatus(status) {
 
     if (status === "STOPPED") {
         statusText.classList.add("status-stopped");
+    }
+
+    if (status === "ERROR") {
+        statusText.classList.add("status-error");
     }
 
     startButton.disabled =
@@ -199,9 +204,10 @@ async function callApi(url, method = "GET", body = null) {
     if (!response.ok) {
 
         throw new Error(
-            typeof data.detail === "string"
+            (typeof data.detail === "string"
                 ? data.detail
-                : `HTTP ${response.status}`
+                : `HTTP ${response.status}`) +
+            (data.request_id ? " · Mã lỗi: " + data.request_id : "")
         );
     }
 
@@ -273,11 +279,13 @@ async function loadSessionStatus() {
                 "Phiên giám sát đang hoạt động."
             );
 
+        } else if (session.status === "ERROR") {
+
+            showMessage("Phiên gặp lỗi. Nhấn Đặt lại phiên lỗi trước khi bắt đầu lại.");
+
         } else {
 
-            showMessage(
-                "Phiên đã sẵn sàng để bắt đầu."
-            );
+            showMessage("Phiên đã sẵn sàng để bắt đầu.");
         }
 
     } catch (error) {
