@@ -22,6 +22,9 @@ def readiness_check():
         with get_pg_connection() as conn:
             conn.execute("SELECT session_id, last_error FROM sessions LIMIT 0")
             conn.execute("SELECT detection_id, snapshot_path FROM detections LIMIT 0")
+            conn.execute("SELECT user_id, username, role, is_active FROM app_users LIMIT 0")
+            conn.execute("SELECT token_hash, expires_at, last_seen, revoked_at FROM auth_sessions LIMIT 0")
+            conn.execute("SELECT attempt_key, attempts, window_start FROM auth_login_attempts LIMIT 0")
         database_ready = True
     except (DatabaseNotConfigured, psycopg.Error):
         logger.warning("Database readiness check failed")

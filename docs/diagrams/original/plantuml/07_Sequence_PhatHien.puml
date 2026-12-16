@@ -1,0 +1,35 @@
+@startuml
+title SEQUENCE 1 - GIÁM SÁT, NHẬN DIỆN VÀ CẢNH BÁO
+actor "Người vận hành" as OP
+boundary "Giao diện PC" as UI
+control "SessionController" as SC
+control "VideoReceiver" as VR
+participant "Nguồn video UAV" as SRC
+control "AIEngine" as AI
+control "EventService" as ES
+database "SQLite" as DB
+OP -> UI : Bắt đầu giám sát
+UI -> SC : startMonitoring(source)
+SC -> VR : connect(source)
+VR -> SRC : openStream() [không điều khiển UAV]
+SRC --> VR : streamReady
+loop Khi phiên còn chạy
+  SRC --> VR : FramePacket
+  VR -> AI : infer(frame)
+  AI --> VR : Detection[] (knife/stick)
+  VR -> ES : evaluate(detections, timestamp)
+  ES --> VR : Event? (lọc ngưỡng, chống lặp)
+  VR -> UI : showFrame(frame, detections)
+  alt Có sự kiện nghi vấn mới
+    ES -> DB : insertEvent(status=NEW)
+    DB --> ES : eventId
+    ES -> UI : showAlert(eventId)
+  else Không có sự kiện mới
+    note right of ES : Không tạo bản ghi lặp
+  end
+end
+OP -> UI : Kết thúc giám sát
+UI -> SC : stopMonitoring()
+SC -> VR : close()
+SC --> UI : stopped
+@enduml

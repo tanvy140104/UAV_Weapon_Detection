@@ -1,0 +1,60 @@
+@startuml
+title CLASS 1 - CẤU TRÚC THÀNH PHẦN PHẦN MỀM PC
+skinparam classAttributeIconSize 0
+class DetectionApplication {
+ - running: bool
+ + startMonitoring()
+ + stopMonitoring()
+}
+interface VideoSource {
+ + open()
+ + read(): FramePacket
+ + close()
+}
+class UAVVideoSource {
+ - sourceUri: String
+ + open()
+ + read(): FramePacket
+ + close()
+}
+class VideoReceiver {
+ - connectionState: StreamState
+ + connect()
+ + nextFrame(): FramePacket
+ + reconnect()
+}
+class AIEngine {
+ - modelPath: String
+ - threshold: float
+ + infer(frame): Detection[]
+}
+class EventService {
+ - cooldownSeconds: float
+ + evaluate(detections): DetectionEvent?
+}
+class EventRepository {
+ - dbPath: String
+ + save(event)
+ + listEvents()
+ + updateStatus(id,status)
+}
+class MonitoringUI {
+ + showFrame()
+ + showAlert()
+ + reviewEvent()
+}
+DetectionApplication *-- VideoReceiver
+DetectionApplication *-- AIEngine
+DetectionApplication *-- EventService
+DetectionApplication *-- MonitoringUI
+VideoReceiver "1" o-- "1" VideoSource : tham chiếu nguồn video
+UAVVideoSource ..|> VideoSource
+VideoReceiver --> AIEngine : frames
+AIEngine --> EventService : detections
+EventService --> EventRepository : save
+MonitoringUI --> EventRepository : query/review
+note bottom of VideoSource
+  Nguồn video tồn tại độc lập với app;
+không sở hữu hay điều khiển UAV.
+end note
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+title ACTIVITY 1 - QUY TRÌNH GIÁM SÁT VIDEO UAV
+start
+:Người vận hành bắt đầu phiên;
+:Nạp mô hình AI và cấu hình nguồn video;
+:Kết nối nguồn video;
+if (Kết nối thành công?) then (Có)
+  while (Phiên còn chạy?) is (Có)
+    :Nhận khung hình + thời điểm;
+    if (Khung hình hợp lệ?) then (Có)
+      :AI phát hiện knife / stick;
+      :Lọc theo ngưỡng tin cậy;
+      if (Có phát hiện hợp lệ,
+không trùng sự kiện?) then (Có)
+        :Tạo sự kiện NEW;
+        :Lưu SQLite + ảnh bằng chứng;
+        :Hiển thị cảnh báo nghi vấn;
+      else (Không)
+        :Hiển thị video đang giám sát;
+      endif
+    else (Không)
+      :Báo lỗi khung hình / thử nhận lại;
+    endif
+  endwhile (Không)
+else (Không)
+  :Thông báo không thể mở nguồn video;
+endif
+:Đóng kết nối / kết thúc phiên;
+stop
+@enduml

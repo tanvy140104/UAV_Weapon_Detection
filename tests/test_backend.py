@@ -19,6 +19,7 @@ from backend.services.session_service_pg import session_service_pg as sessions
 from backend.services.detection_history_service_pg import detection_history_service_pg as history
 from backend.services.evidence_service import evidence_service
 from backend.services.video_service_pg import video_service, MonitorBusy
+from tests.auth_helpers import ensure_user, sign_in
 
 DETECTION = {"label": "knife", "confidence": 0.9,
              "bbox": {"x1": 10, "y1": 10, "x2": 40, "y2": 50}}
@@ -52,6 +53,7 @@ class BackendTests(unittest.TestCase):
         cls.dir_patch = patch.object(evidence_service, "evidence_dir", cls.evidence_root / "data/evidence")
         cls.root_patch.start()
         cls.dir_patch.start()
+        ensure_user("backend-test-operator", "operator")
 
     @classmethod
     def tearDownClass(cls):
@@ -61,9 +63,11 @@ class BackendTests(unittest.TestCase):
     def setUp(self):
         with get_pg_connection() as conn:
             conn.execute("TRUNCATE detections, sessions RESTART IDENTITY")
+            conn.execute("TRUNCATE auth_sessions, auth_login_attempts")
         video_service._monitors.clear()
         self.client = TestClient(app, raise_server_exceptions=False)
         self.addCleanup(self.client.close)
+        sign_in(self.client)
 
     def create(self, running=False):
         response = self.client.post("/sessions", json={

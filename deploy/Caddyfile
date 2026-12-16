@@ -1,0 +1,29 @@
+{
+	admin 127.0.0.1:2019
+	auto_https off
+}
+
+# Public HTTPS terminates at Cloudflare. Both origin hops stay on this Windows host.
+http://uavcnpm.ductruc.site:8080 {
+	bind 127.0.0.1
+
+	@insecure header X-Forwarded-Proto http
+	redir @insecure https://uavcnpm.ductruc.site{uri} 308
+
+	request_body {
+		max_size 11MB
+	}
+
+	reverse_proxy 127.0.0.1:8003 {
+		flush_interval -1
+		header_up Host uavcnpm.ductruc.site
+		header_up X-Forwarded-Proto https
+		header_up X-UAV-Client-IP {http.request.header.CF-Connecting-IP}
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 60s
+		}
+	}
+
+	header -Server
+}

@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2026-12-16T11:14:47.116504+00:00",
+  "origin": "https://uavcnpm.ductruc.site",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "final_url": "https://uavcnpm.ductruc.site/health",
+      "hsts": true,
+      "expected_backend": true
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "final_url": "https://uavcnpm.ductruc.site/login",
+      "hsts": true,
+      "expected_login": true
+    },
+    {
+      "path": "/sessions",
+      "status": 401,
+      "final_url": "https://uavcnpm.ductruc.site/sessions",
+      "hsts": true
+    },
+    {
+      "path": "/api/history",
+      "status": 401,
+      "final_url": "https://uavcnpm.ductruc.site/api/history",
+      "hsts": true
+    },
+    {
+      "path": "/web/",
+      "status": 200,
+      "final_url": "https://uavcnpm.ductruc.site/login",
+      "hsts": true
+    }
+  ],
+  "scope": "Verified HTTPS and anonymous access; no login credentials used and no monitoring data changed.",
+  "operator_confirmation": "During guided demo on 16/12/2026, owner confirmed successful Web login and monitoring-session creation."
+}

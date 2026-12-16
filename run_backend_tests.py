@@ -33,7 +33,13 @@ def main():
     parser.add_argument("--pg-bin", help="Directory containing initdb and pg_ctl")
     parser.add_argument("--browser", action="store_true", help="Also run headless Edge Web acceptance test")
     parser.add_argument("--real-ai", action="store_true", help="Also load the real model and infer a demo frame")
+    parser.add_argument("--caddy-bin", help="Optional Caddy executable: run browser acceptance through a real reverse proxy")
     args = parser.parse_args()
+    if args.caddy_bin:
+        caddy = Path(args.caddy_bin).resolve()
+        if not args.browser or not caddy.is_file():
+            parser.error("--caddy-bin requires --browser and an existing executable")
+        os.environ["UAV_TEST_CADDY"] = str(caddy)
     if args.browser:
         edge_candidates = [Path(os.getenv("PROGRAMFILES(X86)", "C:/Program Files (x86)")) / "Microsoft/Edge/Application/msedge.exe",
                            Path(os.getenv("PROGRAMFILES", "C:/Program Files")) / "Microsoft/Edge/Application/msedge.exe"]
@@ -81,6 +87,9 @@ def main():
             UAV_PG_DATABASE="uav_backend_test", UAV_PG_USER="uav_test",
             UAV_PG_PASSWORD="isolated-test-only", UAV_TEST_ISOLATED="1",
             UAV_TEST_RUN_DIR=str(run_dir),
+            UAV_ENV="test", UAV_PUBLIC_ORIGIN="http://testserver",
+            UAV_ALLOWED_HOSTS="testserver,127.0.0.1,localhost", UAV_COOKIE_SECURE="false",
+            UAV_ENABLE_API_DOCS="true", UAV_SESSION_HOURS="8", UAV_SESSION_IDLE_MINUTES="30",
         )
         import psycopg
         with psycopg.connect(host="127.0.0.1", port=port, user="uav_test",
@@ -107,6 +116,7 @@ def main():
             "failures": len(result.failures), "errors": len(result.errors),
             "skipped": len(result.skipped), "browser_requested": args.browser,
             "real_ai_requested": args.real_ai,
+            "caddy_proxy_requested": bool(args.caddy_bin),
             "real_ai_passed": ai_code == 0 if args.real_ai else None,
             "success": result.wasSuccessful() and ai_code in (None, 0),
         }

@@ -11,6 +11,7 @@ import unittest
 from urllib.request import urlopen
 
 from websockets.sync.client import connect
+from tests.auth_helpers import TEST_PASSWORD
 
 
 def free_port():
@@ -28,26 +29,44 @@ class BrowserAcceptanceTests(unittest.TestCase):
         run_dir = Path(os.environ["UAV_TEST_RUN_DIR"])
         root = Path(__file__).resolve().parents[1]
         http_port, debug_port = free_port(), free_port()
+        caddy_path = os.getenv("UAV_TEST_CADDY")
+        public_port = free_port() if caddy_path else http_port
+        url = f"http://127.0.0.1:{public_port}"
         flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
-        environment = {**os.environ, "UAV_TEST_HTTP_PORT": str(http_port)}
-        server = browser = connection = None
+        environment = {**os.environ, "UAV_TEST_HTTP_PORT": str(http_port), "UAV_PUBLIC_ORIGIN":url}
+        server = browser = connection = proxy = None
         output = (run_dir / "browser.log").open("w", encoding="utf-8")
         try:
             server = subprocess.Popen(
                 [sys.executable, "-m", "tests.browser_server"], cwd=root, env=environment,
                 stdout=output, stderr=subprocess.STDOUT, creationflags=flags,
             )
-            url = f"http://127.0.0.1:{http_port}"
+            upstream = f"http://127.0.0.1:{http_port}"
             deadline = time.monotonic() + 40
             while True:
                 try:
-                    with urlopen(url + "/health", timeout=1) as response:
+                    with urlopen(upstream + "/health", timeout=1) as response:
                         if response.status == 200:
                             break
                 except OSError:
                     if time.monotonic() >= deadline or server.poll() is not None:
                         self.fail("Browser test server did not start; see browser.log")
                     time.sleep(0.2)
+            if caddy_path:
+                config = run_dir / "Caddyfile.test"
+                config.write_text("{\n admin off\n auto_https off\n}\n" + url + " {\n bind 127.0.0.1\n"
+                                  + f" reverse_proxy 127.0.0.1:{http_port} {{\n flush_interval -1\n }}\n}}\n", encoding="utf-8")
+                proxy = subprocess.Popen([caddy_path, "run", "--config", str(config), "--adapter", "caddyfile"],
+                                         cwd=root, stdout=output, stderr=subprocess.STDOUT, creationflags=flags)
+                deadline = time.monotonic() + 15
+                while True:
+                    try:
+                        with urlopen(url + "/health", timeout=1) as response:
+                            if response.status == 200:break
+                    except OSError:
+                        if time.monotonic() >= deadline or proxy.poll() is not None:
+                            self.fail("Caddy test proxy did not start; see browser.log")
+                        time.sleep(0.2)
             browser = subprocess.Popen(
                 [str(edge), "--headless=new", "--disable-gpu", "--no-first-run",
                  "--no-default-browser-check", "--disable-extensions",
@@ -113,7 +132,13 @@ class BrowserAcceptanceTests(unittest.TestCase):
                 "width": 1440, "height": 1100, "deviceScaleFactor": 1, "mobile": False,
             })
             command("Page.navigate", {"url": url + "/web/"})
+            wait_for("document.getElementById('login-form') !== null")
+            screenshot("web-login.png")
+            evaluate("document.getElementById('username').value='browser-test-operator';"
+                     "document.getElementById('password').value=" + json.dumps(TEST_PASSWORD) + ";"
+                     "document.getElementById('login-button').click()")
             wait_for("document.getElementById('create-session-btn') !== null")
+            wait_for("document.getElementById('signed-in-user').textContent.includes('browser-test-operator')")
             wait_for("document.getElementById('history-status').textContent.includes('phát hiện')")
             self.assertEqual(evaluate("document.getElementById('session-id').value"), "")
             self.assertTrue(evaluate("document.getElementById('start-btn').disabled"))
@@ -159,13 +184,29 @@ class BrowserAcceptanceTests(unittest.TestCase):
             wait_for("document.getElementById('history-status').textContent === 'Tổng 1 phát hiện phù hợp.'")
             screenshot("web-false-positive.png", "#history-section")
             self.assertTrue(any((run_dir / "browser-artifacts/data/evidence").rglob("*.jpg")))
+            evaluate("document.getElementById('password-open').click()")
+            wait_for("document.getElementById('password-dialog').open")
+            updated_password = "Updated-browser-test-passphrase-2026!"
+            evaluate("document.getElementById('current-password').value=" + json.dumps(TEST_PASSWORD) + ";"
+                     "document.getElementById('new-password').value=" + json.dumps(updated_password) + ";"
+                     "document.getElementById('confirm-password').value=" + json.dumps(updated_password) + ";"
+                     "document.getElementById('password-form').requestSubmit()")
+            wait_for("document.getElementById('login-form') !== null")
+            evaluate("document.getElementById('username').value='browser-test-operator';"
+                     "document.getElementById('password').value=" + json.dumps(updated_password) + ";"
+                     "document.getElementById('login-button').click()")
+            wait_for("document.getElementById('signed-in-user') !== null && document.getElementById('signed-in-user').textContent.includes('browser-test-operator')")
+            evaluate("document.getElementById('logout-btn').click()")
+            wait_for("document.getElementById('login-form') !== null")
+            command("Page.navigate", {"url":url + "/web/"})
+            wait_for("document.getElementById('login-form') !== null")
             self.assertEqual(errors, [], "JavaScript runtime errors")
             command("Browser.close")
             browser.wait(timeout=10)
         finally:
             if connection:
                 connection.close()
-            for process in (browser, server):
+            for process in (browser, proxy, server):
                 if process is not None and process.poll() is None:
                     process.terminate()
                     try:

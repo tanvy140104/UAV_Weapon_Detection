@@ -15,16 +15,19 @@ def main():
     args = parser.parse_args()
     files = []
     for folder in ("backend", "frontend", "tests", "docs", "project_archive/ai_training",
-                   "project_archive/ai_evaluation", "project_archive/utilities"):
+                   "project_archive/ai_evaluation", "project_archive/utilities", "project_archive/database_setup"):
         files.extend(p for p in (ROOT / folder).rglob("*")
                      if p.is_file() and "__pycache__" not in p.parts
-                     and not p.name.startswith("~$") and p.suffix not in (".pyc", ".pyo"))
+                     and not p.name.startswith("~$") and p.suffix not in (".pyc", ".pyo", ".tmp"))
     files.extend(ROOT / name for name in (
-        "README.md", "DEMO_BACKEND.md", "requirements.txt", "requirements-dev.txt",
-        ".env.example", ".gitignore", "run_backend_pg.py", "run_backend_tests.py",
-        "check_project.py", "build_submission.py", "data/videos/test.mp4",
+        "README.md", "HANDOVER.md", "DEMO_BACKEND.md", "requirements.txt", "requirements-dev.txt",
+        ".env.example", ".gitignore", ".gitattributes", "run_backend_pg.py", "run_backend_tests.py",
+        "check_project.py", "build_submission.py", "manage_users.py", "verify_deployment.py", "data/videos/test.mp4",
         "models/trained/gks_field_ft_10e/weights/best.pt",
     ))
+    files.extend(path for path in (ROOT / "deploy").iterdir()
+                 if path.is_file() and (path.suffix == ".ps1" or path.name in {
+                     "Caddyfile", ".env.production.example", "cloudflared.yml.example"}))
     missing = [str(p.relative_to(ROOT)) for p in files if not p.is_file()]
     if missing:
         raise SystemExit("Missing required files: " + ", ".join(missing))

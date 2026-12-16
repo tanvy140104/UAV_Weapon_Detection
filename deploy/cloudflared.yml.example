@@ -1,0 +1,12 @@
+# Optional locally-managed tunnel. The dashboard-managed token-file method is simpler.
+# Copy to deploy/cloudflared.yml and fill YOUR_TUNNEL_UUID and credentials-file.
+tunnel: YOUR_TUNNEL_UUID
+credentials-file: D:/CNPMpdf/UAV_Weapon_Detection/runtime/secrets/YOUR_TUNNEL_UUID.json
+metrics: 127.0.0.1:20241
+ingress:
+  - hostname: uavcnpm.ductruc.site
+    service: http://127.0.0.1:8080
+    originRequest:
+      httpHostHeader: uavcnpm.ductruc.site
+      connectTimeout: 10s
+  - service: http_status:404

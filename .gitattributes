@@ -1,0 +1,2 @@
+# Preserve original diagram bytes so source checksums match on every checkout.
+docs/diagrams/original/** -text -whitespace

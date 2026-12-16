@@ -1,0 +1,141 @@
+{
+  "kind": "Original 12-diagram design set, copied without editing",
+  "files": [
+    {
+      "path": "docs/diagrams/original/images/01_HighLevel_TongQuan.png",
+      "sha256": "a4511f77923313a30b43ecc0d26a82452aa65eb74db178ef2be7a3a4b312defa"
+    },
+    {
+      "path": "docs/diagrams/original/images/01_HighLevel_TongQuan.svg",
+      "sha256": "4063d42b5ab57bae9f7de59d238c10b0b43c524bf4a6d3352413de978671d2ff"
+    },
+    {
+      "path": "docs/diagrams/original/images/02_HighLevel_NguCanh.png",
+      "sha256": "ce5544262b1df53e93f9862b1d678b33d3ea71a27c0a7f0529adab35c497f095"
+    },
+    {
+      "path": "docs/diagrams/original/images/02_HighLevel_NguCanh.svg",
+      "sha256": "6781a7bf754c2a3e79cd9e0f1f12bba1e28fafd2de5ceb68af26875290f5e487"
+    },
+    {
+      "path": "docs/diagrams/original/images/03_UseCase_GiamSat.png",
+      "sha256": "71f0dca0791616ffb290cf685128a2d1199d6d91242c2c2b7492a1a6aa8984fc"
+    },
+    {
+      "path": "docs/diagrams/original/images/04_UseCase_XuLyKetQua.png",
+      "sha256": "b0ecff9c898fadcba44cf5ef662c6c883c368014ad664a1a222fedbe82a35132"
+    },
+    {
+      "path": "docs/diagrams/original/images/05_Class_ThanhPhan.png",
+      "sha256": "c7441738be9b433a1f27770611955bbf4d6e13a524d20de626f52053ea7a5f7c"
+    },
+    {
+      "path": "docs/diagrams/original/images/05_Class_ThanhPhan.svg",
+      "sha256": "41cff324c0ad04151df5a69bd019cb9c55ca714a78f264b63be3f92016cf2144"
+    },
+    {
+      "path": "docs/diagrams/original/images/06_Class_DuLieu.png",
+      "sha256": "091d1d02704b603af9ff4612a842924b638a50fab1786e7c4a20bcda23a551cc"
+    },
+    {
+      "path": "docs/diagrams/original/images/06_Class_DuLieu.svg",
+      "sha256": "77c19968c2d7982084ec3b3d3ce475c2afbf4523f48e49731a524a876c9afe5d"
+    },
+    {
+      "path": "docs/diagrams/original/images/07_Sequence_PhatHien.png",
+      "sha256": "5c406f081ecb7b75cefd335924e706a15f7386d8094a53f40f0b93a8a3816420"
+    },
+    {
+      "path": "docs/diagrams/original/images/07_Sequence_PhatHien.svg",
+      "sha256": "d58d2996943b3d8bbbee6b5d5a5be45c2ec78b736bc7909b32c2e47194696df0"
+    },
+    {
+      "path": "docs/diagrams/original/images/08_Sequence_DanhGia.png",
+      "sha256": "e154d1e82cad1926e9e9c74a5843ba7947c5ea759ce68b559ff3f739403bb75a"
+    },
+    {
+      "path": "docs/diagrams/original/images/08_Sequence_DanhGia.svg",
+      "sha256": "53b3f7b7dc5861650395d8021acb86c084e8306c3d79ab574fc53c2c5facc42a"
+    },
+    {
+      "path": "docs/diagrams/original/images/09_Activity_GiamSat.png",
+      "sha256": "c79a107319f662818fa642a6eeb69f55bbaedafda8ebdcccf13d72786e68d1a1"
+    },
+    {
+      "path": "docs/diagrams/original/images/09_Activity_GiamSat.svg",
+      "sha256": "0925648e5e4a8b7af709e402ec7f607fad3f245a2519504f2717a0217a213661"
+    },
+    {
+      "path": "docs/diagrams/original/images/10_Activity_DanhGia.png",
+      "sha256": "4a1a036c1f61b84e951f24b9f679728693e300e46b3f8ae5248dd9e542e07741"
+    },
+    {
+      "path": "docs/diagrams/original/images/10_Activity_DanhGia.svg",
+      "sha256": "76b935114d86b3917fb36225b2b4789b8ac0220dd6ccbdcddb2cc1f740bbb3ea"
+    },
+    {
+      "path": "docs/diagrams/original/images/11_State_Phien.png",
+      "sha256": "c5b89756f3fea06183d88e35d287042dc92130614ce91473ab8298f744f415e1"
+    },
+    {
+      "path": "docs/diagrams/original/images/11_State_Phien.svg",
+      "sha256": "00ad67d091b4fbb7d19e15119ca468794acf531bcd9697bcf91cfa915d446e64"
+    },
+    {
+      "path": "docs/diagrams/original/images/12_State_DanhGia.png",
+      "sha256": "7603aef75a5dfe511db16c49bd034fe904cb2da51e69c9d7cd52a4190b7f8bf8"
+    },
+    {
+      "path": "docs/diagrams/original/images/12_State_DanhGia.svg",
+      "sha256": "687f4d7d78e353f9c444e203ee17e95b248922e3446e0dae6c0a1fa7c1788f52"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/01_HighLevel_TongQuan.puml",
+      "sha256": "d5efcdd685c3fe164c889bf634f7a456fd74c38d20517aa8dd2eed8fab9f8db0"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/02_HighLevel_NguCanh.puml",
+      "sha256": "fdbd683a5d5b7affc9bbf45da61b746feb9287f9e3eadd0be5816121ab0ff2a3"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/03_UseCase_GiamSat.puml",
+      "sha256": "d96ecc3ecaeb9f7827a523f9b5bb2d093508390cc3be17516efc64756d28cfda"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/04_UseCase_XuLyKetQua.puml",
+      "sha256": "9845cc8218c0e1eb4a307e4f4becb1f5678302b5f8fb8a0f07f7f74dbc45becf"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/05_Class_ThanhPhan.puml",
+      "sha256": "7164ad908e30efe1b7163ece107fa18a86201b5106e68ce7162e7ddbafa1819a"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/06_Class_DuLieu.puml",
+      "sha256": "23660c9b28955b40f04ddc5f90c353ee19b7176ca7faf621da07dda218573d9a"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/07_Sequence_PhatHien.puml",
+      "sha256": "58e3753b0b3d79a3d43064fc46511945713de9b4ce966b9428f579de3aa0ba40"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/08_Sequence_DanhGia.puml",
+      "sha256": "98ac9f3d7afd50e6c54375a81558104ec9c85fc57415c42cc167957b80aaa56b"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/09_Activity_GiamSat.puml",
+      "sha256": "c3437719eced83082814d7fa72c42708635fa99c2eb87d0521ff3adf395a2387"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/10_Activity_DanhGia.puml",
+      "sha256": "d8265629083c7b70623111363f2f264eb83169fbce379d2697b8c31db4a775be"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/11_State_Phien.puml",
+      "sha256": "356c593870c9b4745d5d98d2a17523dd3a76d0eddae8b73be4c8518452080010"
+    },
+    {
+      "path": "docs/diagrams/original/plantuml/12_State_DanhGia.puml",
+      "sha256": "36efc1e79f024e0d9268492d3565efa10525fa29912398e15bbb2e21927c8105"
+    }
+  ]
+}

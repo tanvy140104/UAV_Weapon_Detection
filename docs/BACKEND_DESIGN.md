@@ -13,6 +13,8 @@ flowchart LR
     API --> Video[VideoService]
     API --> History[DetectionHistoryService]
     API --> Alert[AlertService]
+    API --> Auth[AuthService / phiên đăng nhập]
+    Auth --> DB
     Video --> AI[DetectionService / YOLO]
     Video --> History
     History --> Evidence[EvidenceService / JPEG]
@@ -37,7 +39,7 @@ stateDiagram-v2
 
 Một lần chuyển trạng thái giữ khóa `SELECT ... FOR UPDATE` trên phiên. Hai yêu cầu bắt đầu đồng thời chỉ có một yêu cầu thành công; yêu cầu còn lại nhận 409.
 
-`start` kiểm tra khả năng đọc nguồn và chuyển trạng thái. Trình duyệt mở API monitor để backend bắt đầu đọc/nhận diện. Đây là giám sát gắn với kết nối Web, chưa phải tác vụ nền chạy độc lập khi trình duyệt đóng.
+`start` kiểm tra khả năng đọc nguồn và chuyển trạng thái. Trình duyệt mở API monitor dạng SSE để backend bắt đầu đọc/nhận diện. Đây là giám sát gắn với kết nối Web, chưa phải tác vụ nền chạy độc lập khi trình duyệt đóng. Luồng kiểm tra hiệu lực đăng nhập mỗi giây; đăng xuất, đổi mật khẩu, khóa tài khoản hoặc hết hạn phiên làm kết thúc giám sát tương ứng.
 
 VideoService giữ token sở hữu stream trong một tiến trình. Token cũ không được giải phóng stream mới. Camera đang được sử dụng không được mở bởi một monitor khác. Phiên chưa giải phóng stream không được khởi động lại ngay, tránh luồng cũ tác động phiên mới.
 
@@ -108,7 +110,7 @@ Lỗi sau khi stream đã gửi HTTP 200 không thể đổi mã HTTP. Backend g
 
 `/health` là kiểm tra tiến trình; `/health/ready` truy vấn các cột cần thiết của DB và kiểm tra tệp model. Readiness không chạy suy luận thử.
 
-Phạm vi triển khai hiện tại là ứng dụng local, một worker. Xác thực nhiều người dùng, phân quyền, UAV/RTSP thật và worker phân tán là phần mở rộng, chưa thuộc bản demo này.
+Phạm vi triển khai hiện tại là backend một worker trên Windows, có xác thực và ba vai trò, có thể public qua Caddy và Cloudflare Tunnel. UAV/RTSP thật, nhiều tổ chức với dữ liệu tách biệt và worker phân tán vẫn là phần mở rộng.
 
 ## Sơ đồ triển khai trên laptop (High-Level 02)
 
@@ -118,7 +120,7 @@ Sơ đồ phân lớp ở đầu tài liệu là High-Level 01. Sơ đồ dướ
 flowchart TB
     Operator[Người vận hành] --> Browser[Trình duyệt Web / Swagger]
     subgraph Laptop[Laptop - một tiến trình ứng dụng]
-        Browser -->|HTTP / MJPEG| App[FastAPI + services]
+        Browser -->|HTTP / SSE| App[FastAPI + services]
         Source[Webcam hoặc video trong data/videos] -->|OpenCV| App
         App --> Weights[YOLO11n - best.pt hiện tại]
         App --> Files[Ảnh JPEG trong data/evidence]
@@ -393,3 +395,43 @@ stateDiagram-v2
 ```
 
 Các sơ đồ mô tả phần mềm hiện tại, không chứng minh độ chính xác AI hoặc kết nối UAV thật. Mô hình AI hiện có được giữ nguyên trong phạm vi môn học.
+
+## Bảo mật và triển khai public — bản 2.0
+
+```mermaid
+flowchart LR
+    Browser[Trình duyệt HTTPS] --> Edge[Cloudflare / tên miền public]
+    Edge -->|Tunnel mã hóa| Tunnel[cloudflared trên Windows]
+    Tunnel -->|HTTP loopback 8080| Caddy[Caddy]
+    Caddy -->|HTTP loopback 8003| App[SecurityMiddleware / FastAPI]
+    App --> Auth[AuthService]
+    Auth --> DB[(PostgreSQL)]
+    App --> Video[VideoService / SSE]
+```
+
+Middleware mặc định từ chối truy cập khi chưa đăng nhập, bao gồm video, ảnh bằng chứng, OpenAPI và readiness. Chỉ trang đăng nhập, tài nguyên của trang đăng nhập, API đăng nhập và `/health` được public. Trang Web trả chuyển hướng về `/login`; API trả 401. Không có cờ tắt xác thực hoặc tài khoản mặc định. Tài khoản chỉ được tạo bằng CLI trực tiếp trên máy chủ.
+
+| Thành phần | Quy tắc |
+| --- | --- |
+| Host và Origin | Danh sách hostname cụ thể; production bắt buộc Origin public HTTPS; không tin Host/X-Forwarded-Host tùy ý |
+| Mật khẩu | scrypt N=32768, r=8, p=3, salt ngẫu nhiên 16 byte; 12–128 ký tự; không ghi mật khẩu vào log |
+| Phiên đăng nhập | Cookie ngẫu nhiên 256 bit; database chỉ lưu SHA256 của token; cookie production có tiền tố `__Host-`, Secure, HttpOnly, SameSite=Strict |
+| Thời hạn | 8 giờ tuyệt đối, 30 phút không hoạt động theo mặc định; kiểm tra phía server ở mỗi request |
+| CSRF | Header X-CSRF-Token cho POST/PUT/PATCH/DELETE, ràng buộc theo phiên; kiểm tra Origin; đăng nhập chỉ nhận JSON và Origin hợp lệ |
+| Thu hồi | Logout thu hồi phiên hiện tại; đổi/đặt lại mật khẩu hoặc disable thu hồi tất cả phiên; cấp phiên được khóa theo tài khoản để tuần tự với thao tác reset |
+| Quyền | admin/operator được vận hành; viewer chỉ đọc phiên, lịch sử và ảnh; dữ liệu dùng chung trong nhóm |
+| Chống thử mật khẩu | Hạn mức theo tài khoản/IP trong PostgreSQL; tối đa hai phép tính mật khẩu đồng thời; không mất số đếm khi restart |
+| Giới hạn tài nguyên | Hai monitor cùng lúc, một chủ sở hữu cho mỗi camera; hai yêu cầu nhận diện ảnh đồng thời; ảnh tối đa 10 MB và 20 megapixel |
+| Cache và trình duyệt | No-store/no-transform, CSP, nosniff, frame-ancestors none, HSTS ở production; không lưu token trong localStorage |
+
+### Dữ liệu xác thực
+
+`app_users` lưu username duy nhất, password_hash, role và is_active. `auth_sessions` liên kết với user, lưu token_hash, thời điểm tạo, hết hạn, hoạt động gần nhất và thu hồi. `auth_login_attempts` lưu khóa băm cho tài khoản/IP, bộ đếm và đầu cửa sổ thời gian. Các bảng này được thêm bằng lệnh khởi tạo schema, tách biệt với `sessions` là phiên giám sát.
+
+### Video qua tunnel
+
+Web dùng `EventSource` đến `/videos/sessions/{id}/monitor?transport=sse`. Mỗi sự kiện `frame` chứa một JPEG dạng base64; trình duyệt hiển thị bằng thẻ ảnh. Caddy flush ngay và ứng dụng trả `text/event-stream`, không chuyển một response MJPEG vô hạn sang Content-Type giả. API vẫn hỗ trợ MJPEG cho client được xác thực. Các endpoint preview/stream cũ không quản lý quyền sở hữu đã được loại khỏi router.
+
+Production bắt buộc backend bind `127.0.0.1`; Caddy bind `127.0.0.1:8080`. Uvicorn không tự tin forwarded headers; địa chỉ client chỉ lấy từ header riêng mà Caddy ghi đè và chỉ chấp nhận từ địa chỉ proxy cụ thể. Caddy chuyển hướng yêu cầu mà Cloudflare xác định là HTTP sang HTTPS. Cloudflare cần bật HTTPS redirect và bỏ cache cho hostname ứng dụng.
+
+Lệnh quản lý tài khoản, cấu hình bí mật, khởi chạy ba tiến trình, kiểm tra public và tự khởi động Windows được trình bày trong README. Script tự khởi động là tùy chọn, không tự cài Scheduled Tasks khi chạy kiểm thử. Việc kiểm tra public cần tunnel/route/tài khoản do người vận hành cấu hình; kiểm thử local qua Caddy không thay thế kiểm tra hostname thực tế.

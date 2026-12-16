@@ -56,6 +56,7 @@ const aiResultJson =
 let currentStatus = null;
 let isBusy = false;
 let activeVideoSession = null;
+let monitoringEvents = null;
 let loadedSessionId = null;
 
 // Kiem tra trang thai xu ly AI
@@ -119,15 +120,15 @@ function updateStatus(status) {
     }
 
     startButton.disabled =
-        isBusy || status !== "STOPPED";
+        !window.UAVAuth.canOperate() || isBusy || status !== "STOPPED";
 
     stopButton.textContent = status === "ERROR" ? "Đặt lại phiên lỗi" : "Dừng giám sát";
 
     stopButton.disabled =
-        isBusy || !["RUNNING", "ERROR"].includes(status);
+        !window.UAVAuth.canOperate() || isBusy || !["RUNNING", "ERROR"].includes(status);
 
     createSessionButton.disabled =
-        isBusy || status === "RUNNING";
+        !window.UAVAuth.canOperate() || isBusy || status === "RUNNING";
 
     sessionInput.disabled =
         isBusy || status === "RUNNING";
@@ -142,6 +143,11 @@ function updateStatus(status) {
 // ==========================================
 
 function hideVideo() {
+
+    if (monitoringEvents) {
+        monitoringEvents.close();
+        monitoringEvents = null;
+    }
 
     videoStream.removeAttribute("src");
 
@@ -166,9 +172,21 @@ function showVideo(sessionId) {
     }
 
     const videoUrl =
-        `/videos/sessions/${encodeURIComponent(sessionId)}/monitor`;
+        `/videos/sessions/${encodeURIComponent(sessionId)}/monitor?transport=sse`;
 
-    videoStream.src = videoUrl;
+    if (monitoringEvents) monitoringEvents.close();
+    monitoringEvents = new EventSource(videoUrl);
+    const currentEvents = monitoringEvents;
+    currentEvents.addEventListener("frame", event => {
+        if (monitoringEvents === currentEvents) videoStream.src = "data:image/jpeg;base64," + event.data;
+    });
+    currentEvents.onerror = () => {
+        if (monitoringEvents !== currentEvents) return;
+        currentEvents.close();
+        monitoringEvents = null;
+        activeVideoSession = null;
+        showMessage("Luồng video đã ngắt. Kiểm tra trạng thái phiên hoặc bắt đầu lại.");
+    };
 
     videoStream.hidden = false;
     videoPlaceholder.hidden = true;
@@ -273,7 +291,7 @@ async function loadSessionStatus() {
 
         if (session.status === "RUNNING") {
 
-            showVideo(sessionId);
+            if (window.UAVAuth.canOperate()) showVideo(sessionId);
 
             showMessage(
                 "Phiên giám sát đang hoạt động."
@@ -636,6 +654,8 @@ function showAiDetections(detections) {
 
 async function detectImageFromWeb() {
 
+    if (!window.UAVAuth.canOperate()) return;
+
     if (isDetecting) {
         return;
     }
@@ -862,3 +882,7 @@ setInterval(async () => {
     }
 }, 2000);
 refreshSessionList();
+window.addEventListener("auth-ready", () => {
+    updateStatus(currentStatus);
+    aiDetectButton.disabled = !window.UAVAuth.canOperate();
+});

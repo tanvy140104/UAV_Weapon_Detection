@@ -1,0 +1,35 @@
+@startuml
+title USE CASE 1 - GIÁM SÁT VÀ PHÁT HIỆN DAO, GẬY
+left to right direction
+skinparam shadowing false
+actor "Người vận hành" as OP
+actor "Nguồn video UAV
+(hệ thống bên ngoài)" as CAM
+rectangle "Phần mềm phát hiện vũ khí trên máy tính" {
+  usecase "Bắt đầu phiên giám sát" as UC1
+  usecase "Theo dõi video và
+phát hiện dao/gậy" as UC2
+  usecase "Tiếp nhận video
+từ UAV" as UC3
+  usecase "Phân tích khung hình
+bằng AI" as UC4
+  usecase "Hiển thị cảnh báo
+đối tượng nghi vấn" as UC5
+  usecase "Kết thúc phiên giám sát" as UC6
+}
+OP --> UC1
+OP --> UC2
+OP --> UC6
+CAM --> UC3
+UC2 ..> UC3 : <<include>>
+UC2 ..> UC4 : <<include>>
+UC5 ..> UC2 : <<extend>>
+note top of UC1
+  Tiền điều kiện: có nguồn video khả dụng;
+đã chọn tệp mô hình hợp lệ để nạp.
+end note
+note top of UC5
+  Chỉ mở rộng khi AI phát hiện knife/stick
+đạt ngưỡng và không bị chặn bởi chống lặp.
+end note
+@enduml

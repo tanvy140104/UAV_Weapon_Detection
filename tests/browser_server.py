@@ -9,6 +9,8 @@ from backend.main_pg import app
 import backend.services.video_service_pg as video_module
 import backend.detection_api as detection_module
 from backend.services.evidence_service import evidence_service
+from tests.auth_helpers import ensure_user
+ensure_user("browser-test-operator", "operator")
 
 # The database and JPEGs must both stay inside the isolated test run.
 run_dir = Path(os.environ["UAV_TEST_RUN_DIR"]).resolve()

@@ -10,6 +10,8 @@ Thực hiện cấu hình theo [README](README.md). Với database cũ, chạy c
 
 ```powershell
 .\.venv\Scripts\python.exe -m backend.database.init_pg
+# Tao quan tri vien mot lan neu chua co:
+.\.venv\Scripts\python.exe manage_users.py create-admin --username admin
 .\.venv\Scripts\python.exe check_project.py --ai --database
 .\.venv\Scripts\python.exe run_backend_pg.py
 ```
@@ -18,6 +20,8 @@ Web: http://127.0.0.1:8003/web/
 Swagger: http://127.0.0.1:8003/docs
 
 Kiểm tra `GET /health/ready` trả 200. Mật khẩu lấy từ biến môi trường/`.env` hoặc nhập ẩn khi chạy.
+
+Đăng nhập Web tại `/login` bằng tài khoản đã tạo trước khi thao tác. Mật khẩu Web khác mật khẩu PostgreSQL. Với Swagger, lấy `csrf_token` từ `/auth/me` và nhập tại Authorize để dùng POST/PATCH. Cấu hình production, tên miền `uavcnpm.ductruc.site` và Caddy/Tunnel có trong README; production không bật Swagger mặc định.
 
 ## Kịch bản 1 — Quản lý phiên và nguồn video
 
@@ -64,14 +68,14 @@ Không phụ thuộc hoàn toàn vào khả năng nhận diện trong buổi b�
 
 Lệnh tạo PostgreSQL tạm, chạy kiểm thử backend và thao tác Web tự động bằng Edge ẩn. Server kiểm thử sử dụng AI cố định để kiểm tra backend lặp lại được. Nó không thay model của bản demo, không dùng database hiện có và không chứng minh chất lượng AI.
 
-Mở `results.txt` và `summary.json` ở thư mục log được in cuối lệnh. Bước `--real-ai` kiểm tra model thật bằng một khung video, tách biệt với luồng Web dùng đầu ra cố định. Dùng bốn ảnh `web-*.png` để trình bày video/bbox, ảnh bằng chứng và hai trạng thái duyệt cảnh báo; chú thích rõ chúng là ảnh kiểm thử backend. Xem [ma trận kiểm thử](docs/BACKEND_TESTING.md).
+Mở `results.txt` và `summary.json` ở thư mục log được in cuối lệnh. Bước `--real-ai` kiểm tra model thật bằng một khung video, tách biệt với luồng Web dùng đầu ra cố định. Dùng năm ảnh `web-*.png` để trình bày đăng nhập, video/bbox, ảnh bằng chứng và hai trạng thái duyệt cảnh báo; chú thích rõ chúng là ảnh kiểm thử backend. Xem [ma trận kiểm thử](docs/BACKEND_TESTING.md).
 
 ## Phân chia khi trình bày
 
 | Thành viên | Nội dung trình bày |
 | --- | --- |
 | Phạm Hoài An | API, vòng đời phiên, nguồn video, phân lớp backend và xử lý lỗi |
-| Nguyễn Đức Trúc | Giao diện, lịch sử/ảnh, duyệt cảnh báo, kết quả kiểm thử và tính toàn vẹn dữ liệu |
+| Nguyễn Đức Trúc | Giao diện, lịch sử/ảnh, duyệt cảnh báo, kết quả kiểm thử và triển khai Caddy + Cloudflare Tunnel |
 | Nguyễn Tấn Vỹ | Dữ liệu/model đang tích hợp, giới hạn AI, kiểm tra model thật và phối hợp luồng demo |
 
 Giữ trọng số AI hiện tại; phần chuẩn bị tập trung vào khả năng vận hành, minh chứng phần mềm và tính nhất quán của tài liệu. Chạy `build_submission.py` sau khi hoàn thiện để tạo bản ZIP nộp bài không chứa dữ liệu riêng.
@@ -88,4 +92,4 @@ Giữ trọng số AI hiện tại; phần chuẩn bị tập trung vào khả n
 
 ## Giới hạn được công bố
 
-Chạy local một worker; giám sát gắn với kết nối stream Web. Chưa tích hợp UAV/RTSP thật hoặc phân quyền nhiều người dùng. Độ chính xác AI là giới hạn của nguyên mẫu; không phải tiêu chí chính để chứng minh nghiệp vụ backend đã hoạt động.
+Chạy một worker; giám sát gắn với kết nối SSE trên Web. Đã có đăng nhập và ba vai trò admin/operator/viewer. Chưa tích hợp UAV/RTSP thật hoặc tách dữ liệu giữa nhiều tổ chức. Độ chính xác AI là giới hạn của nguyên mẫu; không phải tiêu chí chính để chứng minh nghiệp vụ backend đã hoạt động.

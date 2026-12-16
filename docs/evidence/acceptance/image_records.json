@@ -1,0 +1,66 @@
+{
+  "recorded_at": "2026-12-16T11:14:45.171833+00:00",
+  "scope": "Three original evidence images selected by the project owner for final report and handover; confidence is not accuracy.",
+  "gun_images": "Gun depictions displayed on a phone screen, not a test with a physical firearm.",
+  "records": [
+    {
+      "detection_id": 38,
+      "session_id": "586c348e-abeb-42c4-bacd-3d27d31c3c7d",
+      "label": "gun",
+      "confidence": 0.4143,
+      "x1": 342.0,
+      "y1": 16.3,
+      "x2": 639.6,
+      "y2": 88.4,
+      "alert_status": "NEW",
+      "snapshot_path": "data/evidence/586c348e-abeb-42c4-bacd-3d27d31c3c7d/detection_38.jpg",
+      "detected_at_utc": "2026-11-23T17:50:08.101128+00:00",
+      "shared_image": "docs/evidence/acceptance/gun_41_4.jpg",
+      "sha256": "43e698dc935e4f46a954bec41671540356df451810ecc1dc8ae2109b75f3dbb9"
+    },
+    {
+      "detection_id": 39,
+      "session_id": "586c348e-abeb-42c4-bacd-3d27d31c3c7d",
+      "label": "gun",
+      "confidence": 0.5366,
+      "x1": 340.8,
+      "y1": 132.6,
+      "x2": 634.3,
+      "y2": 245.3,
+      "alert_status": "CONFIRMED",
+      "snapshot_path": "data/evidence/586c348e-abeb-42c4-bacd-3d27d31c3c7d/detection_39.jpg",
+      "detected_at_utc": "2026-11-23T17:50:13.311211+00:00",
+      "shared_image": "docs/evidence/acceptance/gun_53_2_53_7.jpg",
+      "sha256": "aa52c5f8c2a2b73c07c1d8d95718c7f4624e76c912f3e281c8989be1015536ae"
+    },
+    {
+      "detection_id": 74,
+      "session_id": "2715228a-6ca8-412a-b63a-d8fc85ee436a",
+      "label": "knife",
+      "confidence": 0.6723,
+      "x1": 22.9,
+      "y1": 76.1,
+      "x2": 526.9,
+      "y2": 313.3,
+      "alert_status": "NEW",
+      "snapshot_path": "data/evidence/2715228a-6ca8-412a-b63a-d8fc85ee436a/detection_74.jpg",
+      "detected_at_utc": "2026-12-16T11:02:00.034639+00:00",
+      "shared_image": "docs/evidence/acceptance/knife_67_2.jpg",
+      "sha256": "36951f36adfc28ecfb02b5aad92e25c26322ea7c6f28b800878ba4a6e0e2c16a"
+    },
+    {
+      "detection_id": 75,
+      "session_id": "2715228a-6ca8-412a-b63a-d8fc85ee436a",
+      "label": "stick",
+      "confidence": 0.465,
+      "x1": 63.6,
+      "y1": 93.8,
+      "x2": 548.6,
+      "y2": 306.3,
+      "alert_status": "NEW",
+      "snapshot_path": "data/evidence/2715228a-6ca8-412a-b63a-d8fc85ee436a/detection_75.jpg",
+      "detected_at_utc": "2026-12-16T11:02:02.176122+00:00",
+      "note": "Adjacent frame with stick prediction on the knife scene; retained as a classification limitation, image not published."
+    }
+  ]
+}

@@ -39,6 +39,7 @@ def main(argv=None):
             record(name, False, "not installed; install requirements.txt")
 
     required = ["frontend/index.html", "frontend/script.js", "frontend/history.js", "frontend/style.css",
+                "frontend/login.html", "frontend/login.js", "frontend/auth.js",
                 "backend/database/schema.sql", "models/trained/gks_field_ft_10e/weights/best.pt"]
     for relative in required:
         record(relative, (PROJECT_ROOT / relative).is_file(), "present" if (PROJECT_ROOT / relative).is_file() else "missing")
@@ -66,10 +67,20 @@ def main(argv=None):
                 connection.execute("SET TRANSACTION READ ONLY")
                 connection.execute("SELECT session_id, source_type, source, status, created_at, last_error FROM sessions LIMIT 0")
                 connection.execute("SELECT detection_id, session_id, label, confidence, x1, y1, x2, y2, detected_at, alert_status, snapshot_path FROM detections LIMIT 0")
+                connection.execute("SELECT user_id, username, role, is_active FROM app_users LIMIT 0")
+                connection.execute("SELECT token_hash, expires_at, last_seen, revoked_at FROM auth_sessions LIMIT 0")
+                connection.execute("SELECT attempt_key, attempts FROM auth_login_attempts LIMIT 0")
             record("PostgreSQL/schema", True, "read-only queries passed")
         except Exception as error:
             # Driver messages can contain connection values; keep diagnostics secret-free.
             record("PostgreSQL/schema", False, type(error).__name__ + "; check .env and run backend.database.init_pg")
+
+    try:
+        from backend.security import security_settings
+        security = security_settings()
+        record("Security configuration", True, security.environment + "; authentication required; origin=" + security.public_origin)
+    except (ValueError, TypeError):
+        record("Security configuration", False, "Check UAV_ENV, UAV_PUBLIC_ORIGIN, allowed hosts and secure cookies")
 
     if args.ai:
         if frame is None:

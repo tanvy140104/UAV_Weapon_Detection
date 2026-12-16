@@ -1,0 +1,21 @@
+@startuml
+title STATE 1 - TRẠNG THÁI PHIÊN GIÁM SÁT
+[*] --> IDLE
+IDLE --> CONNECTING : startMonitoring
+CONNECTING --> MONITORING : streamReady
+CONNECTING --> ERROR : openFailed
+MONITORING --> RECONNECTING : streamLost
+RECONNECTING --> MONITORING : streamRecovered
+RECONNECTING --> ERROR : retriesExceeded
+ERROR --> CONNECTING : retry
+MONITORING --> STOPPING : stopMonitoring
+RECONNECTING --> STOPPING : stopMonitoring
+CONNECTING --> STOPPING : stopMonitoring
+ERROR --> STOPPING : stopMonitoring
+STOPPING --> STOPPED : closeResources
+STOPPED --> [*]
+note right of MONITORING
+  Video và AI đang hoạt động;
+phát hiện không thay đổi trạng thái phiên.
+end note
+@enduml

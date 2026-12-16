@@ -1,0 +1,31 @@
+@startuml
+title USE CASE 2 - XEM VÀ XỬ LÝ KẾT QUẢ PHÁT HIỆN
+left to right direction
+skinparam shadowing false
+actor "Người vận hành" as OP
+rectangle "Phần mềm phát hiện vũ khí trên máy tính" {
+ usecase "Xem danh sách
+sự kiện đã lưu" as List
+ usecase "Xem chi tiết sự kiện
+(ảnh, nhãn, độ tin cậy, thời điểm)" as Detail
+ usecase "Xác nhận kết quả
+nghi vấn" as Confirm
+ usecase "Đánh dấu phát hiện sai" as FalseP
+}
+OP --> List
+OP --> Detail
+OP --> Confirm
+OP --> FalseP
+Detail ..> List : <<extend>>
+Confirm ..> Detail : <<extend>>
+FalseP ..> Detail : <<extend>>
+note top of Confirm
+  Mỗi sự kiện có một trạng thái:
+NEW / CONFIRMED / FALSE_POSITIVE.
+Hai lựa chọn đánh giá là thay thế nhau.
+end note
+note top of Detail
+  Người vận hành phải chọn 1 sự kiện.
+Dữ liệu lấy từ SQLite trên máy tính.
+end note
+@enduml

@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-16",
+  "status": "complete",
+  "workspace": "D:\\CNPMpdf\\UAV_Weapon_Detection",
+  "authorization": "User requested removing unrelated/obsolete files and retaining final report, study guide and demo instructions.",
+  "delete_targets": [
+    {
+      "path": "runtime/legacy_archive_20261207",
+      "reason": "Superseded SQLite modules, old manual tests and duplicate prototypes already replaced by current PostgreSQL application.",
+      "file_count": 35,
+      "bytes": 502690,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/report-tools",
+      "reason": "Temporary isolated dependencies used only to create Word/PDF documents; final documents are retained.",
+      "file_count": 4224,
+      "bytes": 254523637,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/report-generation",
+      "reason": "Temporary document generators, layout previews and validation scratch files; final documents are retained.",
+      "file_count": 32,
+      "bytes": 3963279,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/submission",
+      "reason": "Outdated submission ZIP; replaced by a fresh package after cleanup.",
+      "file_count": 1,
+      "bytes": 7703063,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/temp",
+      "reason": "Disposable runtime temporary files.",
+      "file_count": 4,
+      "bytes": 2822280,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/matplotlib",
+      "reason": "Regenerable plotting cache.",
+      "file_count": 1,
+      "bytes": 97296,
+      "status": "removed"
+    },
+    {
+      "path": "data/runtime",
+      "reason": "Old regenerable cache directories from prior AI scripts.",
+      "file_count": 3,
+      "bytes": 871009,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/tools/caddy-release",
+      "reason": "Extracted duplicate distribution; runtime/tools/caddy.exe is retained.",
+      "file_count": 3,
+      "bytes": 52034515,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/tools/caddy_2.11.9_windows_amd64.zip",
+      "reason": "Downloaded archive after successful extraction/checksum verification; executable is retained.",
+      "file_count": 1,
+      "bytes": 18384117,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/last_startup_error.txt",
+      "reason": "Obsolete startup diagnostic after deployment recovery.",
+      "file_count": 1,
+      "bytes": 221,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/verify_public_connectivity.py",
+      "reason": "One-off connectivity probe; public verification JSON and supported verify_deployment.py are retained.",
+      "file_count": 1,
+      "bytes": 1898,
+      "status": "removed"
+    },
+    {
+      "path": "models/trained/gks_gpu_test",
+      "reason": "Preliminary GPU test run superseded by documented 30-epoch and fine-tuned model runs.",
+      "file_count": 4,
+      "bytes": 11008754,
+      "status": "removed"
+    },
+    {
+      "path": "docs/Bao_cao_tien_do_UAV_Weapon_Detection_Tong_hop_90_07-12-2026.docx",
+      "reason": "Old 90-percent progress report superseded by the final 16/12 report.",
+      "file_count": 1,
+      "bytes": 1842076,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/tools/cloudflared.download",
+      "reason": "Byte-identical duplicate of the retained cloudflared.exe.",
+      "file_count": 1,
+      "bytes": 55584112,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261124_115348_6998a394",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 0,
+      "bytes": 0,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261124_115505_5622e93d",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 1,
+      "bytes": 1209,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261124_115952_2f513e49",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 6,
+      "bytes": 7733,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261124_120602_24793a20",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 318,
+      "bytes": 14240862,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261129_224910_01b79704",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 322,
+      "bytes": 15770429,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261207_114521_017829d2",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 2,
+      "bytes": 1234,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261207_114604_1479e139",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 296,
+      "bytes": 14924243,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261207_115233_b872433a",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 7,
+      "bytes": 10607,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261207_115435_684441cc",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 330,
+      "bytes": 16164881,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261211_165050_7e2be8a7",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 324,
+      "bytes": 15357434,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261211_165817_821246e9",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 352,
+      "bytes": 14394924,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261211_170207_30688077",
+      "reason": "Old isolated test run; documented results/screenshots retained in docs/evidence.",
+      "file_count": 714,
+      "bytes": 22678362,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261211_170828_3b3750d4/artifacts",
+      "reason": "Temporary test data/browser profile; latest results, logs and screenshots are retained.",
+      "file_count": 2,
+      "bytes": 2728,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261211_170828_3b3750d4/auth-artifacts",
+      "reason": "Temporary test data/browser profile; latest results, logs and screenshots are retained.",
+      "file_count": 1,
+      "bytes": 1961,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261211_170828_3b3750d4/browser-artifacts",
+      "reason": "Temporary test data/browser profile; latest results, logs and screenshots are retained.",
+      "file_count": 1,
+      "bytes": 12836,
+      "status": "removed"
+    },
+    {
+      "path": "runtime/test-runs/20261211_170828_3b3750d4/edge-profile",
+      "reason": "Temporary test data/browser profile; latest results, logs and screenshots are retained.",
+      "file_count": 308,
+      "bytes": 13979584,
+      "status": "removed"
+    },
+    {
+      "path": "__pycache__",
+      "reason": "Regenerable Python bytecode cache.",
+      "file_count": 6,
+      "bytes": 43248,
+      "status": "removed"
+    },
+    {
+      "path": "backend/__pycache__",
+      "reason": "Regenerable Python bytecode cache.",
+      "file_count": 6,
+      "bytes": 34932,
+      "status": "removed"
+    },
+    {
+      "path": "backend/api/__pycache__",
+      "reason": "Regenerable Python bytecode cache.",
+      "file_count": 12,
+      "bytes": 41013,
+      "status": "removed"
+    },
+    {
+      "path": "backend/database/__pycache__",
+      "reason": "Regenerable Python bytecode cache.",
+      "file_count": 4,
+      "bytes": 4986,
+      "status": "removed"
+    },
+    {
+      "path": "backend/schemas/__pycache__",
+      "reason": "Regenerable Python bytecode cache.",
+      "file_count": 1,
+      "bytes": 2626,
+      "status": "removed"
+    },
+    {
+      "path": "backend/services/__pycache__",
+      "reason": "Regenerable Python bytecode cache.",
+      "file_count": 11,
+      "bytes": 83248,
+      "status": "removed"
+    },
+    {
+      "path": "tests/__pycache__",
+      "reason": "Regenerable Python bytecode cache.",
+      "file_count": 6,
+      "bytes": 93583,
+      "status": "removed"
+    },
+    {
+      "path": "backend/models",
+      "reason": "Empty directory without an active module or test.",
+      "file_count": 0,
+      "bytes": 0,
+      "status": "removed"
+    },
+    {
+      "path": "project_archive/tests",
+      "reason": "Empty directory without an active module or test.",
+      "file_count": 0,
+      "bytes": 0,
+      "status": "removed"
+    }
+  ],
+  "move_to_backup": [
+    {
+      "source": "data/uav_weapon.db",
+      "destination": "data/backups/uav_weapon_legacy_20261216.db",
+      "sha256": "3ffe3a415c33c5fcd3a42be84e0ccbb3f2cfbdbe7f99a1b254be1dcdb7d56003",
+      "reason": "Preserve historical SQLite data as a backup, outside the active data root; current app uses PostgreSQL.",
+      "status": "preserved_in_backup"
+    }
+  ],
+  "planned_files": 7342,
+  "planned_bytes": 537191610,
+  "retained": [
+    "Active backend/frontend/deploy/tests and launch tools",
+    ".env, .venv and Git metadata",
+    "Final report and study guide in both Word/PDF",
+    "AI datasets, documented model runs, evaluation results and original backups",
+    "PostgreSQL service/data and production evidence photos",
+    "Latest 56-test results and permanent evidence",
+    "Caddy/cloudflared executables and current deployment logs"
+  ],
+  "completed_at_utc": "2026-12-16T10:44:29.4010806Z",
+  "validation": {
+    "preserved_files_verified": 80,
+    "reports_unchanged": true,
+    "legacy_database_backup_verified": true,
+    "backend_and_caddy_stopped": true,
+    "demo_guide_pages": 9,
+    "demo_guide_commands": 28,
+    "post_cleanup_preflight_passed": true,
+    "real_ai_passed": true,
+    "database_read_only_check_passed": true,
+    "preflight_checks": 24,
+    "cache_directories_can_regenerate": true
+  },
+  "follow_up": {
+    "date": "2026-12-16",
+    "action": "Removed newly created step-by-step demo Word/PDF at user request; user prefers one command per chat turn."
+  }
+}

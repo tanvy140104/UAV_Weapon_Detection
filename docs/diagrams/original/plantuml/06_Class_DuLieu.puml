@@ -1,0 +1,49 @@
+@startuml
+title CLASS 2 - MÔ HÌNH DỮ LIỆU VÀ SỰ KIỆN
+skinparam classAttributeIconSize 0
+class MonitoringSession {
+ + id: String
+ + startedAt: DateTime
+ + endedAt: DateTime?
+ + sourceName: String
+}
+class FramePacket {
+ + timestamp: DateTime
+ + frameId: int
+ + width: int
+ + height: int
+}
+class Detection {
+ + label: WeaponLabel
+ + confidence: float
+ + bbox: Rectangle
+}
+class DetectionEvent {
+ + id: String
+ + createdAt: DateTime
+ + snapshotPath: String
+ + status: ReviewStatus
+}
+class ReviewService {
+ + confirm(id)
+ + markFalsePositive(id)
+}
+class EventRepository {
+ + save(event)
+ + findById(id)
+ + updateStatus(id,status)
+}
+enum WeaponLabel { KNIFE; STICK }
+enum ReviewStatus { NEW; CONFIRMED; FALSE_POSITIVE }
+MonitoringSession "1" *-- "0..*" DetectionEvent : lưu sự kiện
+DetectionEvent "1" *-- "1..*" Detection : đối tượng nhận diện
+Detection --> WeaponLabel
+DetectionEvent --> ReviewStatus
+Detection ..> FramePacket : phát hiện trên khung hình
+ReviewService --> EventRepository
+EventRepository --> DetectionEvent
+note bottom of DetectionEvent
+  Các sự kiện tồn tại sau khi dừng giám sát.
+Xóa phiên phải có chính sách xử lý dữ liệu liên quan.
+end note
+@enduml

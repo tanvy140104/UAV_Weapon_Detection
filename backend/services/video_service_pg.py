@@ -1,5 +1,6 @@
 """Video transport, monitor ownership and orchestration of detection persistence."""
 import logging
+import base64
 import os
 import threading
 import time
@@ -76,6 +77,8 @@ class VideoService:
         source = self.get_capture_source(session_id)
         token = uuid4().hex
         with self._lock:
+            if len(self._monitors) >= 2:
+                raise MonitorBusy("Two monitoring streams are already active. Stop one before opening another.")
             if session_id in self._monitors or (
                 isinstance(source, int)
                 and any(item[1] == source for item in self._monitors.values())
@@ -159,7 +162,7 @@ class VideoService:
                         cv2.FONT_HERSHEY_SIMPLEX, 0.55, color, 2, cv2.LINE_AA)
         return frame
 
-    def generate_video_stream(self, session_id=None, ai_enabled=False):
+    def generate_video_stream(self, session_id=None, ai_enabled=False, transport="mjpeg"):
         source = self.get_capture_source(session_id)
         cap = self.open_capture(source)
         last_save = float("-inf")
@@ -194,17 +197,31 @@ class VideoService:
                 encoded, buffer = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
                 if not encoded:
                     raise RuntimeError("Cannot encode video frame")
-                yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + buffer.tobytes() + b"\r\n"
+                if transport == "sse":
+                    yield b"event: frame\ndata: " + base64.b64encode(buffer.tobytes()) + b"\n\n"
+                else:
+                    yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + buffer.tobytes() + b"\r\n"
                 if not isinstance(source, int):
                     time.sleep(max(0, frame_delay - (time.monotonic() - started)))
         finally:
             cap.release()
 
-    def generate_monitoring_stream(self, session_id, token=None):
+    def generate_monitoring_stream(self, session_id, token=None, transport="mjpeg", authorize=None):
         token = token or self.reserve_monitor(session_id)
-        generator = self.generate_video_stream(session_id, ai_enabled=True)
+        generator = self.generate_video_stream(session_id, ai_enabled=True, transport=transport)
         try:
-            yield from generator
+            last_auth_check = float("-inf")
+            while True:
+                now = time.monotonic()
+                if authorize is not None and now - last_auth_check >= 1:
+                    if not authorize():
+                        break
+                    last_auth_check = now
+                try:
+                    chunk = next(generator)
+                except StopIteration:
+                    break
+                yield chunk
         except Exception:
             logger.exception("Monitoring failed for session %s", session_id)
             try:

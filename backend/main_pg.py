@@ -1,11 +1,11 @@
 """PostgreSQL application entry point. Run one worker for local camera sessions."""
 import logging
-import time
-from uuid import uuid4
 
 import psycopg
 from fastapi import FastAPI, Request
+from fastapi.openapi.utils import get_openapi
 from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.config import PROJECT_ROOT
@@ -17,25 +17,21 @@ from backend.detection_api import router as detection_router
 from backend.api.detection_history_pg import router as history_router
 from backend.api.alert_pg import router as alert_router
 from backend.api.evidence_pg import router as evidence_router
+from backend.api.auth import router as auth_router
+from backend.middleware import SecurityMiddleware
+from backend.security import security_settings
 
 logger = logging.getLogger("uav.backend")
+settings = security_settings()
 app = FastAPI(
     title="UAV Weapon Detection API",
     description="Backend quan ly phien giam sat, bang chung va canh bao. Webcam mo phong UAV.",
-    version="1.1.0",
+    version="2.0.0",
+    docs_url="/docs" if settings.api_docs else None,
+    redoc_url=None,
+    openapi_url="/openapi.json" if settings.api_docs else None,
 )
-
-
-@app.middleware("http")
-async def request_logging(request: Request, call_next):
-    request.state.request_id = uuid4().hex
-    started = time.perf_counter()
-    response = await call_next(request)
-    response.headers["X-Request-ID"] = request.state.request_id
-    logger.info("%s %s status=%s duration_ms=%.1f request_id=%s",
-                request.method, request.url.path, response.status_code,
-                (time.perf_counter() - started) * 1000, request.state.request_id)
-    return response
+app.add_middleware(SecurityMiddleware)
 
 
 async def database_unavailable(request: Request, error: Exception):
@@ -65,7 +61,35 @@ async def unexpected_error(request: Request, error: Exception):
 
 
 for router in (health_router, session_router, video_router, detection_router,
-               history_router, alert_router, evidence_router):
+               history_router, alert_router, evidence_router, auth_router):
     app.include_router(router)
 
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse("/web/", status_code=303)
+
+
+@app.get("/login", include_in_schema=False)
+def login_page():
+    return FileResponse(PROJECT_ROOT / "frontend/login.html")
+
 app.mount("/web", StaticFiles(directory=str(PROJECT_ROOT / "frontend"), html=True), name="frontend")
+
+
+def authenticated_openapi():
+    if app.openapi_schema is None:
+        schema = get_openapi(title=app.title, version=app.version, routes=app.routes)
+        schema.setdefault("components", {}).setdefault("securitySchemes", {})["CSRFToken"] = {
+            "type": "apiKey", "in": "header", "name": "X-CSRF-Token",
+            "description": "Sign in on /login first, GET /auth/me, then enter csrf_token here.",
+        }
+        for path, operations in schema["paths"].items():
+            for method, operation in operations.items():
+                if method in {"post", "put", "patch", "delete"} and path != "/auth/login":
+                    operation["security"] = [{"CSRFToken": []}]
+        app.openapi_schema = schema
+    return app.openapi_schema
+
+
+app.openapi = authenticated_openapi

@@ -6,6 +6,7 @@ import traceback
 
 from backend.config import PROJECT_ROOT, database_options
 from backend.database.postgres_connection import get_pg_connection
+from backend.security import security_settings
 import psycopg
 import uvicorn
 
@@ -52,7 +53,13 @@ def database_startup_error(error):
 
 
 def main():
+    settings = security_settings()
+    host, port = os.getenv("UAV_HOST", "127.0.0.1"), int(os.getenv("UAV_PORT", "8003"))
+    if settings.environment == "production" and host != "127.0.0.1":
+        raise SystemExit("Production backend must bind UAV_HOST=127.0.0.1 behind Caddy.")
     if not os.getenv("UAV_PG_PASSWORD"):
+        if settings.environment == "production":
+            raise SystemExit("Production requires UAV_PG_PASSWORD in the private .env or service environment.")
         password = getpass.getpass("Mat khau PostgreSQL uav_backend: ")
         if not password or "\x00" in password:
             raise SystemExit("Mat khau rong hoac chua ky tu khong hop le. Chay lai va nhap mat khau truc tiep.")
@@ -66,6 +73,10 @@ def main():
             conn.execute("SELECT session_id, last_error FROM sessions LIMIT 0")
             stage = "kiem tra bang detections"
             conn.execute("SELECT detection_id, snapshot_path FROM detections LIMIT 0")
+            stage = "kiem tra tai khoan Web va phien dang nhap"
+            conn.execute("SELECT token_hash, expires_at, last_seen, revoked_at FROM auth_sessions LIMIT 0")
+            conn.execute("SELECT attempt_key, attempts FROM auth_login_attempts LIMIT 0")
+            admins = conn.execute("SELECT COUNT(*) AS n FROM app_users WHERE is_active AND role = 'admin'").fetchone()["n"]
     except Exception as error:
         settings = database_options()
         endpoint = ", ".join(
@@ -93,10 +104,15 @@ def main():
         raise SystemExit(diagnostic) from None
     if not (PROJECT_ROOT / "models/trained/gks_field_ft_10e/weights/best.pt").is_file():
         raise SystemExit("Khong tim thay model AI. Kiem tra thu muc models/trained.")
-    host, port = os.getenv("UAV_HOST", "127.0.0.1"), int(os.getenv("UAV_PORT", "8003"))
-    print(f"Web: http://{host}:{port}/web/")
-    print(f"API: http://{host}:{port}/docs")
-    uvicorn.run("backend.main_pg:app", host=host, port=port, reload=False, workers=1)
+    if not admins:
+        raise SystemExit("Chua co quan tri vien Web. Chay: .\\.venv\\Scripts\\python.exe manage_users.py create-admin --username admin")
+    print(f"Web: {settings.public_origin}/login")
+    if settings.api_docs:
+        print(f"API: {settings.public_origin}/docs (can dang nhap)")
+    # Forwarded headers are interpreted only by the application using its explicit origin.
+    uvicorn.run("backend.main_pg:app", host=host, port=port, reload=False, workers=1,
+                proxy_headers=False, access_log=False, limit_concurrency=100,
+                timeout_keep_alive=15, timeout_graceful_shutdown=10)
 
 
 if __name__ == "__main__":

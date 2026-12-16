@@ -1,0 +1,36 @@
+@startuml
+title HIGH-LEVEL 1 - KIẾN TRÚC TỔNG QUAN UAV / PC
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+actor "Người vận hành" as OP
+node "Thiết bị bên ngoài" {
+  component "UAV và camera" as UAV
+  component "Nguồn luồng video" as SRC
+  UAV --> SRC : Cung cấp hình ảnh
+}
+node "MÁY TÍNH - PHẦN MỀM PHÁT HIỆN" {
+  component "VideoReceiver
+Nhận và giải mã video" as VR
+  component "AIEngine
+Nhận diện knife / stick" as AI
+  component "EventService
+Lọc trùng, tạo cảnh báo" as ES
+  component "Giao diện giám sát" as UI
+  database "SQLite + ảnh bằng chứng" as DB
+  VR --> AI : FramePacket
+  AI --> ES : Detection[]
+(bbox, confidence, label)
+  ES --> DB : Event(status=NEW)
+  ES --> UI : Cảnh báo nghi vấn
+  VR --> UI : Video + trạng thái
+  UI --> DB : Truy vấn / cập nhật đánh giá
+}
+SRC --> VR : Luồng video (giao thức cần xác minh)
+OP --> UI : Bắt đầu / dừng / xem / đánh giá
+UI --> OP : Video / thông báo / lịch sử
+note bottom of UAV
+  UAV được điều khiển độc lập;
+phần mềm PC không điều khiển bay.
+end note
+@enduml

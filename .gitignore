@@ -6,10 +6,16 @@ __pycache__/
 *.py[cod]
 runtime/
 *.log
+*.tmp
 *.db
 *.db-shm
 *.db-wal
 ~$*.docx
+/deploy/cloudflared.yml
+/deploy/*credentials*.json
+*.pem
+*.key
+!/deploy/.env.production.example
 
 # Share the demo video, not datasets, evidence or local database backups.
 /data/*

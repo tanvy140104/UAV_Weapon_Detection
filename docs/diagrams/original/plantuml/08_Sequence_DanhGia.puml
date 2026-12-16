@@ -1,0 +1,27 @@
+@startuml
+title SEQUENCE 2 - XEM LỊCH SỬ VÀ ĐÁNH GIÁ KẾT QUẢ
+actor "Người vận hành" as OP
+boundary "Giao diện PC" as UI
+control "ReviewService" as RS
+database "SQLite Repository" as DB
+OP -> UI : Mở danh sách sự kiện
+UI -> RS : listEvents(filters)
+RS -> DB : selectEvents(filters)
+DB --> RS : EventSummary[]
+RS --> UI : EventSummary[]
+OP -> UI : Chọn sự kiện eventId
+UI -> RS : getEvent(eventId)
+RS -> DB : selectEvent(eventId)
+DB --> RS : Event(status=NEW, snapshot,...)
+RS --> UI : Hiển thị chi tiết
+alt Người vận hành xác nhận
+ OP -> UI : Xác nhận kết quả
+ UI -> RS : review(eventId, CONFIRMED)
+else Người vận hành đánh dấu sai
+ OP -> UI : Đánh dấu phát hiện sai
+ UI -> RS : review(eventId, FALSE_POSITIVE)
+end
+RS -> DB : UPDATE status WHERE status=NEW
+DB --> RS : success / conflict
+RS --> UI : Hiển thị trạng thái mới / lỗi
+@enduml

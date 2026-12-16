@@ -1,0 +1,19 @@
+@startuml
+title STATE 2 - TRẠNG THÁI ĐÁNH GIÁ SỰ KIỆN
+[*] --> NEW : createEvent() / lưu SQLite
+NEW --> CONFIRMED : confirmByOperator()
+NEW --> FALSE_POSITIVE : markFalsePositive()
+CONFIRMED --> [*]
+FALSE_POSITIVE --> [*]
+note right of NEW
+  Chưa được người vận hành đánh giá.
+end note
+note right of CONFIRMED
+  Đã xác nhận kết quả nhận diện.
+Không hàm ý kết luận pháp lý.
+end note
+note right of FALSE_POSITIVE
+  Đánh dấu nhận diện sai.
+Hai lựa chọn đánh giá loại trừ nhau.
+end note
+@enduml

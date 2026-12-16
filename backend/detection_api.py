@@ -25,6 +25,11 @@ os.environ["TMP"] = str(RUNTIME / "temp")
 import cv2
 import numpy as np
 import torch
+import threading
+from io import BytesIO
+from PIL import Image, UnidentifiedImageError
+from PIL.JpegImagePlugin import JpegImageFile
+from PIL.PngImagePlugin import PngImageFile
 
 from fastapi import APIRouter, Request, HTTPException
 from starlette.concurrency import run_in_threadpool
@@ -46,6 +51,7 @@ router = APIRouter(
 
 # Gioi han anh tai len: 10 MB
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
+_inference_slots = threading.BoundedSemaphore(2)
 
 
 # ==========================================
@@ -70,6 +76,15 @@ def detection_health():
 
 @router.post("/image")
 async def detect_image_api(request: Request):
+    if not _inference_slots.acquire(blocking=False):
+        raise HTTPException(status_code=429, detail="AI service busy. Try again shortly.")
+    try:
+        return await _detect_image_api(request)
+    finally:
+        _inference_slots.release()
+
+
+async def _detect_image_api(request: Request):
 
     # Nhan anh JPEG hoac PNG dang binary
     content_type = request.headers.get(
@@ -100,6 +115,21 @@ async def detect_image_api(request: Request):
             status_code=413,
             detail="Anh vuot qua 10 MB"
         )
+
+    # Reject compressed image bombs before OpenCV allocates their decoded pixels.
+    try:
+        if image_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+            image_class = PngImageFile
+        elif image_bytes.startswith(b"\xff\xd8"):
+            image_class = JpegImageFile
+        else:
+            raise HTTPException(400, "Cannot decode image")
+        # Use format-specific parsers: Ultralytics replaces Image.open with a HEIF fallback.
+        with image_class(BytesIO(image_bytes)) as image:
+            if image.width * image.height > 20_000_000:
+                raise HTTPException(413, "Image exceeds 20 megapixels or has an unsupported format")
+    except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+        raise HTTPException(400, "Cannot decode image") from None
 
     # Chuyen bytes thanh anh OpenCV
     np_array = np.frombuffer(

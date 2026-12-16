@@ -1,0 +1,24 @@
+@startuml
+title ACTIVITY 2 - QUY TRÌNH XEM VÀ ĐÁNH GIÁ SỰ KIỆN
+start
+:Mở màn hình lịch sử;
+:Truy vấn danh sách từ SQLite;
+if (Có sự kiện?) then (Có)
+  :Chọn một sự kiện;
+  :Hiển thị ảnh, nhãn, score, thời điểm;
+  if (Trạng thái là NEW?) then (Có)
+    if (Người vận hành chọn?) then (Xác nhận)
+      :Ghi CONFIRMED;
+    else (Phát hiện sai)
+      :Ghi FALSE_POSITIVE;
+    endif
+    :Cập nhật SQLite;
+    :Hiển thị trạng thái cuối;
+  else (Không)
+    :Chỉ xem, không thay đổi;
+  endif
+else (Không)
+  :Hiển thị danh sách trống;
+endif
+stop
+@enduml

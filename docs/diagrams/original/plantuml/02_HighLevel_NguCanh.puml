@@ -1,0 +1,36 @@
+@startuml
+title HIGH-LEVEL 2 - TỪ QUAN SÁT VIDEO ĐẾN SỰ KIỆN NGHI VẤN
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+rectangle "NGUỒN QUAN SÁT" {
+  component "Camera UAV" as Cam
+  component "Khung hình + thời điểm" as Frame
+  Cam --> Frame : capture / stream
+}
+rectangle "XỬ LÝ TRÊN MÁY TÍNH" {
+  component "VideoReceiver
+Kiểm tra chất lượng luồng" as VR
+  component "AIEngine
+knife / stick + bbox + score" as AI
+  component "Context / Policy
+Ngưỡng, thời gian, chống lặp" as Policy
+  component "Situation / Event
+Không có phát hiện / Nghi vấn" as Situ
+  database "SQLite
+Sự kiện + trạng thái" as DB
+  Frame --> VR : FramePacket
+  VR --> AI : Khung hình hợp lệ
+  AI --> Policy : Detection[]
+  Policy --> Situ : Phát hiện hợp lệ / không
+  Situ --> DB : NEW (nếu tạo sự kiện)
+}
+component "Cảnh báo và xác minh
+bởi người vận hành" as OP
+Situ --> OP : Hiển thị nghi vấn
+OP --> DB : CONFIRMED hoặc FALSE_POSITIVE
+note bottom of Policy
+  Lấy cảm hứng từ tầng context → situation ở Figure 13.
+FSI và Markov là hướng mở rộng, không mặc định được triển khai.
+end note
+@enduml

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-16",
+  "status": "final",
+  "completion_percent": 100,
+  "scope": "Completed Software Engineering course project; webcam/video simulate the UAV source.",
+  "report_docx": "Bao_cao_cuoi_cung_UAV_Weapon_Detection_16-12-2026.docx",
+  "report_pdf": "Bao_cao_cuoi_cung_UAV_Weapon_Detection_16-12-2026.pdf",
+  "pages": 19,
+  "figures": 18,
+  "original_diagrams": 12,
+  "real_evidence_images": 3,
+  "team_shares": {
+    "Nguyễn Tấn Vỹ": 35,
+    "Nguyễn Đức Trúc": 34,
+    "Phạm Hoài An": 31
+  },
+  "docx_sha256": "e036204803c1ef93816ef145caca6745f5e835ada3b56e953ff54b4a183d755c",
+  "pdf_sha256": "5306d0d8148002cd981b2f71eb435547cddbff0c0df855cc728f5181f2e00069",
+  "test_results": "evidence/final_tests/summary.json",
+  "test_count": 56,
+  "test_success": true,
+  "public_verification": "evidence/acceptance/public_https.json",
+  "removed_reports": [
+    "Bao_cao_hoan_chinh_UAV_Weapon_Detection_16-12-2026.docx",
+    "Bao_cao_hoan_chinh_UAV_Weapon_Detection_16-12-2026.pdf",
+    "Bao_cao_tien_do_UAV_Weapon_Detection_Tong_hop_90_07-12-2026.docx",
+    "Bao_cao_tien_do_UAV_Weapon_Detection_Kem_Minh_Chung_23-11-2026.docx",
+    "Bao_cao_HighLevel_5_loai_UML_2_UseCase_UAV.docx"
+  ]
+}
